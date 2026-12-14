@@ -12,6 +12,9 @@ spring:
       ddl-auto: validate
     # Keep the persistence context out of the web layer (no lazy loading from controllers).
     open-in-view: false
+    properties:
+      # Lazy collections of several entities are loaded in batches (one query per 50 owners): no N+1
+      hibernate.default_batch_fetch_size: 50
   flyway:
     locations: classpath:db/migration
   docker:

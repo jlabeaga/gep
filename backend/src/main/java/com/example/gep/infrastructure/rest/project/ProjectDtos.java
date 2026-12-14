@@ -13,6 +13,7 @@ import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
+import org.jspecify.annotations.Nullable;
 
 public final class ProjectDtos {
 
@@ -46,7 +47,7 @@ public final class ProjectDtos {
             Long clientId,
             String clientName,
             LocalDate startDate,
-            @Schema(types = {"string", "null"}, format = "date") LocalDate endDate,
+            @Nullable LocalDate endDate,
             List<ProjectRateResponse> rates,
             Long version) {
     }
@@ -66,6 +67,6 @@ public final class ProjectDtos {
             String employeeName,
             JobRole employeeJobRole,
             LocalDate startDate,
-            @Schema(types = {"string", "null"}, format = "date") LocalDate endDate) {
+            @Nullable LocalDate endDate) {
     }
 }

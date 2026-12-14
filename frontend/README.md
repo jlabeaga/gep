@@ -61,3 +61,23 @@ The form only sees the selected id; what the user types is the component's own s
 validator on the array checks a rule across rows (a job role only once). Its values become a
 signal (`toSignal(valueChanges)`) so `computed` can derive the average rate and the roles still
 missing while the user types.
+
+## The weekly timesheet grid
+
+`features/timesheets/my-timesheet` is the most complex form of the app:
+
+- **Nested FormArrays**: the rows are a `FormArray` of lines, and each line has a `FormArray` of
+  7 cells (Monday to Sunday). Rows are added from a menu (assigned projects, activities, vacation)
+  and removed at runtime.
+- **Validators at each level**: every cell checks its own value (0 to 12, half hours), and a
+  validator on the array of lines checks a rule that no single cell can see: at most 12 hours per
+  day across all lines (`hours.validators.ts`).
+- **Totals with signals**: `toSignal(lines.valueChanges)` turns the form value into a signal;
+  totals per row, per day and per week are `computed` from it and update while typing.
+- **Query parameters as inputs**: `?week=2026-12-14` arrives as the `week` input
+  (`withComponentInputBinding`), and the week shown is `computed` from it.
+- **Guards on query parameter changes**: moving to another week only changes `?week=`, which
+  doesn't run `canDeactivate` by default. The route sets
+  `runGuardsAndResolvers: 'paramsOrQueryParamsChange'` so unsaved hours are not lost silently.
+- **Save then submit**: `persist()` saves pending changes (or reuses the stored week) and
+  `switchMap` submits with the version the save returned.

@@ -16,3 +16,16 @@ export async function login(page: Page, email: string, password = DEMO_PASSWORD)
   await page.getByRole('button', { name: 'Sign in' }).click();
   await expect(page.getByTestId('user-menu')).toBeVisible();
 }
+
+/** Logs out through the user menu, so that another user can log in. */
+export async function logout(page: Page): Promise<void> {
+  await page.getByTestId('user-menu').click();
+  await page.getByTestId('logout').click();
+  await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
+}
+
+/** Logs out the current user and logs in as another one. */
+export async function switchUser(page: Page, email: string): Promise<void> {
+  await logout(page);
+  await login(page, email);
+}
