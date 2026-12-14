@@ -3,7 +3,7 @@
 }
 
 .shell__sidenav {
-  width: 240px;
+  width: 256px;
 }
 
 .shell__toolbar {
@@ -44,4 +44,16 @@
 // Reserves the height of the progress bar so the content doesn't jump when it appears
 .shell__progress {
   height: 4px;
+}
+
+.nav-badge {
+  display: inline-block;
+  min-width: 22px;
+  padding: 0 7px;
+  border-radius: 11px;
+  background: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
+  font: var(--mat-sys-label-small);
+  line-height: 22px;
+  text-align: center;
 }

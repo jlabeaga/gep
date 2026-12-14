@@ -13,11 +13,12 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { map } from 'rxjs';
 import { SecurityRole } from '../../api';
+import { DashboardStore } from '../../dashboard/dashboard.store';
 import { AuthStore } from '../../auth/auth.store';
 import { LoadingService } from '../../http/loading.service';
 import { LanguageService } from '../../i18n/language.service';
 import { ThemeService } from '../../theme/theme.service';
-import { NAV_ITEMS } from './nav-items';
+import { NAV_ITEMS, NavItem } from './nav-items';
 
 /**
  * Application layout: toolbar + side navigation + routed content.
@@ -49,6 +50,7 @@ export class Shell {
   protected readonly theme = inject(ThemeService);
   protected readonly language = inject(LanguageService);
   protected readonly auth = inject(AuthStore);
+  private readonly dashboard = inject(DashboardStore);
   protected readonly loading = inject(LoadingService).loading;
 
   /**
@@ -72,4 +74,9 @@ export class Shell {
     [SecurityRole.MANAGER]: $localize`:@@role.MANAGER:Manager`,
     [SecurityRole.EMPLOYEE]: $localize`:@@role.EMPLOYEE:Employee`,
   };
+
+  /** Badge of a menu entry: a dashboard counter read from signals, so it updates by itself. */
+  protected badge(item: NavItem): number {
+    return item.badge ? this.dashboard[item.badge]() : 0;
+  }
 }

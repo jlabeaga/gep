@@ -32,6 +32,7 @@ import {
   TimesheetResponse,
   TimesheetsService,
 } from '../../../core/api';
+import { DashboardStore } from '../../../core/dashboard/dashboard.store';
 import { HasUnsavedChanges } from '../../../core/guards/unsaved-changes.guard';
 import { NotificationService } from '../../../core/notifications/notification.service';
 import { openConfirmDialog } from '../../../shared/confirm-dialog/confirm-dialog';
@@ -85,6 +86,7 @@ export class MyTimesheet implements HasUnsavedChanges {
   private readonly dialog = inject(MatDialog);
   private readonly notifications = inject(NotificationService);
   private readonly fb = inject(NonNullableFormBuilder);
+  private readonly dashboard = inject(DashboardStore);
 
   /** `?week=` query parameter (any day of the week); none: the current week. */
   readonly week = input<string>();
@@ -277,6 +279,7 @@ export class MyTimesheet implements HasUnsavedChanges {
         next: (submitted) => {
           this.timesheet.set(submitted);
           this.history.reload();
+          this.dashboard.refresh();
           this.notifications.success($localize`:@@timesheets.submitted:Week sent for approval.`);
         },
         error: () => undefined, // already shown by the error interceptor
@@ -297,6 +300,7 @@ export class MyTimesheet implements HasUnsavedChanges {
         this.form.markAsPristine();
         this.timesheet.reload();
         this.history.reload();
+        this.dashboard.refresh();
       });
   }
 
@@ -320,6 +324,7 @@ export class MyTimesheet implements HasUnsavedChanges {
         tap((saved) => {
           this.timesheet.set(saved);
           this.history.reload();
+          this.dashboard.refresh();
         }),
         // Success or error (the error interceptor shows the message and the grid keeps the changes)
         finalize(() => this.saving.set(false)),

@@ -1409,6 +1409,93 @@
         }
       }
     },
+    "/api/reports/profitability" : {
+      "get" : {
+        "tags" : [ "Reports" ],
+        "summary" : "Billable amount, cost, profit and margin per project in a period",
+        "operationId" : "profitabilityReport",
+        "parameters" : [ {
+          "name" : "from",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "name" : "to",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ProfitabilityRowResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reports/hours" : {
+      "get" : {
+        "tags" : [ "Reports" ],
+        "summary" : "Approved hours of a period per project, client or department",
+        "operationId" : "hoursReport",
+        "parameters" : [ {
+          "name" : "groupBy",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/HoursGrouping"
+          }
+        }, {
+          "name" : "from",
+          "in" : "query",
+          "description" : "First day (inclusive)",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "name" : "to",
+          "in" : "query",
+          "description" : "Last day (inclusive); at most a year after from",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/HoursRowResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/employees/me" : {
       "get" : {
         "tags" : [ "Employees" ],
@@ -1478,6 +1565,44 @@
               "application/json" : {
                 "schema" : {
                   "$ref" : "#/components/schemas/EmailAvailabilityResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboard/team" : {
+      "get" : {
+        "tags" : [ "Reports" ],
+        "summary" : "Company counters and approved hours of the last weeks",
+        "operationId" : "teamDashboard",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TeamDashboardResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboard/me" : {
+      "get" : {
+        "tags" : [ "Reports" ],
+        "summary" : "Counters and recent hours of the logged in employee",
+        "operationId" : "myDashboard",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MyDashboardResponse"
                 }
               }
             }
@@ -2229,6 +2354,76 @@
         },
         "required" : [ "employeeId", "employeeName", "id", "status", "totalHours", "version", "weekStart" ]
       },
+      "ProfitabilityRowResponse" : {
+        "type" : "object",
+        "properties" : {
+          "projectId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "clientName" : {
+            "type" : "string"
+          },
+          "hours" : {
+            "type" : "number"
+          },
+          "billable" : {
+            "type" : "number"
+          },
+          "invoiced" : {
+            "type" : "number"
+          },
+          "cost" : {
+            "type" : "number"
+          },
+          "profit" : {
+            "type" : "number"
+          },
+          "margin" : {
+            "type" : [ "number", "null" ],
+            "description" : "Profit / billable (0.25 = 25 %); null when nothing is billable"
+          }
+        },
+        "required" : [ "billable", "clientName", "code", "cost", "hours", "invoiced", "margin", "name", "profit", "projectId" ]
+      },
+      "HoursGrouping" : {
+        "type" : "string",
+        "enum" : [ "PROJECT", "CLIENT", "DEPARTMENT" ]
+      },
+      "HoursRowResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "projectHours" : {
+            "type" : "number"
+          },
+          "activityHours" : {
+            "type" : "number"
+          },
+          "vacationHours" : {
+            "type" : "number"
+          },
+          "totalHours" : {
+            "type" : "number"
+          }
+        },
+        "required" : [ "activityHours", "code", "id", "name", "projectHours", "totalHours", "vacationHours" ]
+      },
       "SortDirection" : {
         "type" : "string",
         "enum" : [ "ASC", "DESC" ]
@@ -2297,6 +2492,79 @@
           }
         },
         "required" : [ "available" ]
+      },
+      "TeamDashboardResponse" : {
+        "type" : "object",
+        "properties" : {
+          "activeEmployees" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "openProjects" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pendingApproval" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pendingInvoicing" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "weeks" : {
+            "type" : "array",
+            "description" : "Approved and invoiced hours of the last 12 weeks",
+            "items" : {
+              "$ref" : "#/components/schemas/WeekHoursResponse"
+            }
+          }
+        },
+        "required" : [ "activeEmployees", "openProjects", "pendingApproval", "pendingInvoicing", "weeks" ]
+      },
+      "WeekHoursResponse" : {
+        "type" : "object",
+        "properties" : {
+          "weekStart" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "projectHours" : {
+            "type" : "number"
+          },
+          "activityHours" : {
+            "type" : "number"
+          },
+          "vacationHours" : {
+            "type" : "number"
+          }
+        },
+        "required" : [ "activityHours", "projectHours", "vacationHours", "weekStart" ]
+      },
+      "MyDashboardResponse" : {
+        "type" : "object",
+        "properties" : {
+          "draftWeeks" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "rejectedWeeks" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "submittedWeeks" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "weeks" : {
+            "type" : "array",
+            "description" : "Own hours of the last 12 weeks, in any status",
+            "items" : {
+              "$ref" : "#/components/schemas/WeekHoursResponse"
+            }
+          }
+        },
+        "required" : [ "draftWeeks", "rejectedWeeks", "submittedWeeks", "weeks" ]
       }
     },
     "securitySchemes" : {

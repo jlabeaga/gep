@@ -1,4 +1,4 @@
-import { Page, expect } from '@playwright/test';
+import { Locator, Page, expect } from '@playwright/test';
 
 export const DEMO_PASSWORD = 'password';
 
@@ -28,4 +28,11 @@ export async function logout(page: Page): Promise<void> {
 export async function switchUser(page: Page, email: string): Promise<void> {
   await logout(page);
   await login(page, email);
+}
+
+/** A link of the side menu: the pages also have links with similar names (Clients, Projects...). */
+export function menuLink(page: Page, name: string): Locator {
+  return page
+    .getByRole('navigation', { name: 'Main menu' })
+    .getByRole('link', { name, exact: true });
 }

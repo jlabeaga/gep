@@ -9,6 +9,8 @@ export interface NavItem {
   role?: SecurityRole;
   /** Exact match for the active style (only needed for the root path). */
   exact?: boolean;
+  /** Counter of the DashboardStore shown next to the entry. */
+  badge?: 'weeksToSubmit' | 'pendingApproval';
 }
 
 /** Side menu entries. Each feature phase adds its own. */
@@ -18,11 +20,19 @@ export const NAV_ITEMS: NavItem[] = [
     path: '/timesheets/mine',
     icon: 'edit_calendar',
     label: $localize`:@@nav.myTimesheet:My timesheet`,
+    badge: 'weeksToSubmit',
   },
   {
     path: '/timesheets/review',
     icon: 'fact_check',
     label: $localize`:@@nav.timesheetReview:Timesheet review`,
+    role: SecurityRole.MANAGER,
+    badge: 'pendingApproval',
+  },
+  {
+    path: '/reports',
+    icon: 'query_stats',
+    label: $localize`:@@nav.reports:Reports`,
     role: SecurityRole.MANAGER,
   },
   {

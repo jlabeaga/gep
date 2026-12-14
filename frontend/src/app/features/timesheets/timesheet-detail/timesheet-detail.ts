@@ -15,6 +15,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { Observable, filter } from 'rxjs';
 import { TimesheetLineResponse, TimesheetResponse, TimesheetsService } from '../../../core/api';
+import { DashboardStore } from '../../../core/dashboard/dashboard.store';
 import { NotificationService } from '../../../core/notifications/notification.service';
 import { openRejectDialog } from '../reject-dialog/reject-dialog';
 import { VACATION_LABEL } from '../timesheet-labels';
@@ -54,6 +55,7 @@ export class TimesheetDetail {
   private readonly api = inject(TimesheetsService);
   private readonly dialog = inject(MatDialog);
   private readonly notifications = inject(NotificationService);
+  private readonly dashboard = inject(DashboardStore);
 
   readonly id = input.required({ transform: numberAttribute });
 
@@ -119,6 +121,7 @@ export class TimesheetDetail {
     action(current.id!, current.version!).subscribe({
       next: (updated) => {
         this.timesheet.set(updated);
+        this.dashboard.refresh(); // updates the counters of the menu and the home page
         this.notifications.success(message);
       },
       error: () => undefined, // shown by the error interceptor (e.g. a missing rate)

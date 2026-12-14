@@ -1,0 +1,110 @@
+<div class="page-header">
+  <h1 i18n="@@home.greeting">Hello, {{ auth.user()?.displayName }}</h1>
+</div>
+
+<section class="section" aria-labelledby="my-title">
+  <h2 id="my-title" class="section__title" i18n="@@home.myTitle">Your weeks</h2>
+  <div class="tiles">
+    <a class="tile" routerLink="/timesheets/mine" data-testid="weeks-to-submit">
+      <span class="tile__value">{{ dashboard.weeksToSubmit() }}</span>
+      <span class="tile__label" i18n="@@home.weeksToSubmit">weeks to submit</span>
+      @if (dashboard.my()?.rejectedWeeks) {
+        <span class="tile__note" i18n="@@home.rejectedWeeks"
+          >{{ dashboard.my()?.rejectedWeeks }} sent back by your manager</span
+        >
+      }
+    </a>
+    <div class="tile">
+      <span class="tile__value">{{ dashboard.my()?.submittedWeeks ?? 0 }}</span>
+      <span class="tile__label" i18n="@@home.waitingApproval">weeks waiting for approval</span>
+    </div>
+    <div class="tile">
+      <span class="tile__value">{{ hoursThisWeek() | number: '1.0-1' }}</span>
+      <span class="tile__label" i18n="@@home.hoursThisWeek">hours logged this week</span>
+    </div>
+  </div>
+  <mat-card appearance="outlined" class="chart-card">
+    <mat-card-content>
+      <gep-bar-chart
+        i18n-caption="@@home.myChart"
+        caption="Your hours in the last 12 weeks"
+        [labels]="myChart().labels"
+        [series]="myChart().series"
+        [stacked]="true"
+        [height]="240"
+      />
+    </mat-card-content>
+  </mat-card>
+</section>
+
+<section
+  class="section"
+  *gepHasRole="'MANAGER'"
+  data-testid="manager-card"
+  aria-labelledby="team-title"
+>
+  <h2 id="team-title" class="section__title" i18n="@@home.teamTitle">Company</h2>
+  @if (dashboard.team(); as team) {
+    <div class="tiles">
+      <a
+        class="tile tile--highlight"
+        routerLink="/timesheets/review"
+        data-testid="pending-approval"
+      >
+        <span class="tile__value">{{ dashboard.pendingApproval() }}</span>
+        <span class="tile__label" i18n="@@home.pendingApproval">timesheets pending approval</span>
+      </a>
+      <div class="tile">
+        <span class="tile__value">{{ team.pendingInvoicing }}</span>
+        <span class="tile__label" i18n="@@home.pendingInvoicing">approved, not invoiced yet</span>
+      </div>
+      <a class="tile" routerLink="/employees">
+        <span class="tile__value">{{ team.activeEmployees }}</span>
+        <span class="tile__label" i18n="@@home.activeEmployees">active employees</span>
+      </a>
+      <a class="tile" routerLink="/projects">
+        <span class="tile__value">{{ team.openProjects }}</span>
+        <span class="tile__label" i18n="@@home.openProjects">open projects</span>
+      </a>
+    </div>
+    <mat-card appearance="outlined" class="chart-card">
+      <mat-card-content>
+        <gep-bar-chart
+          i18n-caption="@@home.teamChart"
+          caption="Approved hours per week"
+          [labels]="teamChart().labels"
+          [series]="teamChart().series"
+          [stacked]="true"
+          [height]="240"
+        />
+      </mat-card-content>
+    </mat-card>
+    <a mat-stroked-button routerLink="/reports" class="reports-link">
+      <mat-icon>query_stats</mat-icon>
+      <ng-container i18n="@@home.openReports">Open the reports</ng-container>
+    </a>
+  }
+</section>
+
+<section
+  class="section"
+  *gepHasRole="'ADMIN'"
+  data-testid="admin-card"
+  aria-labelledby="admin-title"
+>
+  <h2 id="admin-title" class="section__title" i18n="@@home.admin.title">Administration</h2>
+  <div class="shortcuts">
+    <a mat-stroked-button routerLink="/employees/new">
+      <mat-icon>person_add</mat-icon>
+      <ng-container i18n="@@home.newEmployee">New employee</ng-container>
+    </a>
+    <a mat-stroked-button routerLink="/projects/new">
+      <mat-icon>add_business</mat-icon>
+      <ng-container i18n="@@projects.new">New project</ng-container>
+    </a>
+    <a mat-stroked-button routerLink="/clients">
+      <mat-icon>business</mat-icon>
+      <ng-container i18n="@@nav.clients">Clients</ng-container>
+    </a>
+  </div>
+</section>

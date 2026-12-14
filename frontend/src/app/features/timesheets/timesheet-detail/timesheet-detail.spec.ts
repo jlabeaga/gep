@@ -4,6 +4,7 @@ import { provideRouter } from '@angular/router';
 import { EntryType, TimesheetResponse, TimesheetStatus } from '../../../core/api';
 import { provideHttpTesting } from '../../../../testing/http-testing';
 import { provideNoAnimations } from '../../../../testing/material-testing';
+import { DashboardStore } from '../../../core/dashboard/dashboard.store';
 import { TimesheetDetail } from './timesheet-detail';
 
 const SUBMITTED: TimesheetResponse = {
@@ -46,13 +47,19 @@ const SUBMITTED: TimesheetResponse = {
 };
 
 describe('TimesheetDetail', () => {
+  const dashboard = { refresh: vi.fn() };
   let fixture: ComponentFixture<TimesheetDetail>;
   let element: HTMLElement;
   let http: HttpTestingController;
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      providers: [provideHttpTesting(), provideRouter([]), provideNoAnimations()],
+      providers: [
+        provideHttpTesting(),
+        provideRouter([]),
+        provideNoAnimations(),
+        { provide: DashboardStore, useValue: dashboard },
+      ],
     });
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(TimesheetDetail);
@@ -87,6 +94,7 @@ describe('TimesheetDetail', () => {
 
     expect(element.querySelector('[data-testid="billable"]')?.textContent).toContain('€484.00');
     expect(buttons()).toEqual(['undoReject', 'receipt_longMark as invoiced']);
+    expect(dashboard.refresh).toHaveBeenCalled();
   });
 
   it('asks for a reason before rejecting', async () => {
