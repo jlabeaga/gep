@@ -1,0 +1,25 @@
+# Local infrastructure.
+#   docker compose up -d            -> only PostgreSQL (what the backend needs while developing)
+#   docker compose --profile app up -> PostgreSQL + backend + frontend (whole application, phase 7)
+#
+# The backend uses spring-boot-docker-compose, so running it from the IDE starts PostgreSQL automatically.
+services:
+  postgres:
+    image: postgres:18.7
+    environment:
+      POSTGRES_DB: gep
+      POSTGRES_USER: gep
+      POSTGRES_PASSWORD: gep
+    ports:
+      - "5432:5432"
+    volumes:
+      # PostgreSQL 18 images keep data in a version-specific subfolder of /var/lib/postgresql
+      - gep-postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gep -d gep"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  gep-postgres-data:

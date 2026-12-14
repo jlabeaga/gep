@@ -1,0 +1,48 @@
+// Global styles: Angular Material 3 theme + light/dark switch.
+// Theming guide: https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  // mat.theme() emits the Material 3 design tokens as CSS variables (--mat-sys-*).
+  // Colours use light-dark(), so the same variables serve both schemes depending on color-scheme.
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+body {
+  // Light by default; ThemeService adds the .dark-theme class to switch every token to dark.
+  color-scheme: light;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+  height: 100%;
+
+  &.dark-theme {
+    color-scheme: dark;
+  }
+}
+
+// Utility classes shared by feature pages
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+
+  h1 {
+    font: var(--mat-sys-headline-small);
+    margin: 0;
+    flex: 1 1 auto;
+  }
+}

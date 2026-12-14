@@ -1,0 +1,17 @@
+{
+  "locale": "en",
+  "translations": {
+    "route.home": "Home",
+    "route.notFound": "Page not found",
+    "notFound.title": "Page not found",
+    "notFound.description": "The page you are looking for does not exist.",
+    "notFound.back": "Back to home",
+    "shell.toggleMenu": "Toggle menu",
+    "shell.title": "GEP · Employees & Projects",
+    "shell.language": "Language",
+    "shell.toggleTheme": "Toggle dark mode",
+    "nav.home": "Home",
+    "home.title": "Welcome to GEP",
+    "home.description": " Manage employees, projects and timesheets, and analyse hours and profitability. "
+  }
+}

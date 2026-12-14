@@ -1,0 +1,14 @@
+{
+  "openapi" : "3.1.0",
+  "info" : {
+    "title" : "GEP API",
+    "description" : "Employee and project management portal",
+    "version" : "v1"
+  },
+  "servers" : [ {
+    "url" : "http://localhost:8080",
+    "description" : "Local"
+  } ],
+  "paths" : { },
+  "components" : { }
+}

@@ -1,0 +1,80 @@
+<mat-sidenav-container class="shell">
+  <mat-sidenav
+    #sidenav
+    class="shell__sidenav"
+    [mode]="isHandset() ? 'over' : 'side'"
+    [opened]="!isHandset()"
+  >
+    <mat-nav-list>
+      @for (item of navItems; track item.path) {
+        <a
+          mat-list-item
+          [routerLink]="item.path"
+          routerLinkActive
+          #rla="routerLinkActive"
+          [routerLinkActiveOptions]="{ exact: true }"
+          [activated]="rla.isActive"
+          (click)="isHandset() && sidenav.close()"
+        >
+          <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+          <span matListItemTitle>{{ item.label }}</span>
+        </a>
+      }
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar class="shell__toolbar">
+      @if (isHandset()) {
+        <button
+          mat-icon-button
+          (click)="sidenav.toggle()"
+          i18n-aria-label="@@shell.toggleMenu"
+          aria-label="Toggle menu"
+        >
+          <mat-icon>menu</mat-icon>
+        </button>
+      }
+      <span class="shell__title" i18n="@@shell.title">GEP · Employees &amp; Projects</span>
+      <span class="shell__spacer"></span>
+
+      <button
+        mat-icon-button
+        [matMenuTriggerFor]="languageMenu"
+        i18n-matTooltip="@@shell.language"
+        matTooltip="Language"
+        i18n-aria-label="@@shell.language"
+        aria-label="Language"
+      >
+        <mat-icon>translate</mat-icon>
+      </button>
+      <mat-menu #languageMenu="matMenu">
+        @for (lang of language.languages; track lang.code) {
+          <button
+            mat-menu-item
+            [disabled]="!language.isSwitchingSupported() || lang.code === language.current"
+            (click)="language.switchTo(lang.code)"
+          >
+            {{ lang.label }}
+          </button>
+        }
+      </mat-menu>
+
+      <button
+        mat-icon-button
+        (click)="theme.toggle()"
+        i18n-matTooltip="@@shell.toggleTheme"
+        matTooltip="Toggle dark mode"
+        i18n-aria-label="@@shell.toggleTheme"
+        aria-label="Toggle dark mode"
+        data-testid="theme-toggle"
+      >
+        <mat-icon>{{ theme.darkMode() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      </button>
+    </mat-toolbar>
+
+    <main class="shell__content">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

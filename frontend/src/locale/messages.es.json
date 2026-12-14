@@ -1,0 +1,17 @@
+{
+  "locale": "es",
+  "translations": {
+    "route.home": "Inicio",
+    "route.notFound": "Página no encontrada",
+    "notFound.title": "Página no encontrada",
+    "notFound.description": "La página que buscas no existe.",
+    "notFound.back": "Volver al inicio",
+    "shell.toggleMenu": "Mostrar u ocultar menú",
+    "shell.title": "GEP · Empleados y Proyectos",
+    "shell.language": "Idioma",
+    "shell.toggleTheme": "Cambiar modo oscuro",
+    "nav.home": "Inicio",
+    "home.title": "Bienvenido a GEP",
+    "home.description": " Gestiona empleados, proyectos y partes de horas, y analiza horas y rentabilidad. "
+  }
+}

@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: gep-backend
+  datasource:
+    # Defaults match compose.yaml. In containers they are overridden with environment variables.
+    url: ${GEP_DB_URL:jdbc:postgresql://localhost:5432/gep}
+    username: ${GEP_DB_USER:gep}
+    password: ${GEP_DB_PASSWORD:gep}
+  jpa:
+    # The schema is owned by Flyway; Hibernate only checks that it matches the entities.
+    hibernate:
+      ddl-auto: validate
+    # Keep the persistence context out of the web layer (no lazy loading from controllers).
+    open-in-view: false
+  flyway:
+    locations: classpath:db/migration
+  docker:
+    compose:
+      # compose.yaml lives in the repository root, shared with the rest of the stack.
+      file: ../compose.yaml
+      lifecycle-management: start-only
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
