@@ -1,0 +1,64 @@
+<header class="page-header">
+  <h1>{{ labels().title }}</h1>
+  <button mat-flat-button (click)="openDialog()" data-testid="add">
+    <mat-icon>add</mat-icon>
+    <ng-container i18n="@@common.add">Add</ng-container>
+  </button>
+</header>
+
+@if (items.isLoading()) {
+  <mat-progress-bar mode="indeterminate" />
+}
+
+@if (items.error()) {
+  <p class="load-error" role="alert">
+    <ng-container i18n="@@common.loadError">The data could not be loaded.</ng-container>
+    <button mat-button (click)="items.reload()" i18n="@@common.retry">Retry</button>
+  </p>
+} @else if (items.hasValue()) {
+  <table mat-table [dataSource]="items.value()" class="mat-elevation-z1">
+    <ng-container matColumnDef="code">
+      <th mat-header-cell *matHeaderCellDef i18n="@@catalog.code">Code</th>
+      <td mat-cell *matCellDef="let item">{{ item.code }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef i18n="@@catalog.name">Name</th>
+      <td mat-cell *matCellDef="let item">{{ item.name }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let item" class="actions">
+        <button
+          mat-icon-button
+          (click)="openDialog(item)"
+          i18n-matTooltip="@@common.edit"
+          matTooltip="Edit"
+          i18n-aria-label="@@common.edit"
+          aria-label="Edit"
+        >
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button
+          mat-icon-button
+          (click)="remove(item)"
+          i18n-matTooltip="@@common.delete"
+          matTooltip="Delete"
+          i18n-aria-label="@@common.delete"
+          aria-label="Delete"
+        >
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="columns"></tr>
+    <tr mat-row *matRowDef="let row; columns: columns"></tr>
+    <tr class="mat-row" *matNoDataRow>
+      <td class="mat-cell no-data" [attr.colspan]="columns.length" i18n="@@common.noData">
+        There is no data yet.
+      </td>
+    </tr>
+  </table>
+}

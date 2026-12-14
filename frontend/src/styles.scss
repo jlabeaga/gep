@@ -78,3 +78,23 @@ body {
   --mat-snack-bar-container-color: var(--mat-sys-error-container);
   --mat-snack-bar-supporting-text-color: var(--mat-sys-on-error-container);
 }
+
+// Dialogs
+.dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  // Room for the floating label of the first field
+  padding-top: 8px !important;
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+.load-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mat-sys-error);
+}

@@ -1,4 +1,5 @@
 import { SecurityRole } from '../../api';
+import { CATALOG_KINDS, CATALOG_LABELS } from '../../../features/catalogs/catalog-kind';
 
 export interface NavItem {
   path: string;
@@ -13,4 +14,16 @@ export interface NavItem {
 /** Side menu entries. Each feature phase adds its own. */
 export const NAV_ITEMS: NavItem[] = [
   { path: '/', icon: 'home', label: $localize`:@@nav.home:Home`, exact: true },
+  {
+    path: '/clients',
+    icon: 'business',
+    label: $localize`:@@nav.clients:Clients`,
+    role: SecurityRole.ADMIN,
+  },
+  ...CATALOG_KINDS.map((kind) => ({
+    path: `/catalogs/${kind}`,
+    icon: CATALOG_LABELS[kind].icon,
+    label: CATALOG_LABELS[kind].title,
+    role: SecurityRole.ADMIN,
+  })),
 ];

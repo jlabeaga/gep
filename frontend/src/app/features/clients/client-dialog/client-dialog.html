@@ -1,0 +1,51 @@
+<h2 mat-dialog-title>
+  @if (data.client) {
+    <ng-container i18n="@@clients.edit">Edit client</ng-container>
+  } @else {
+    <ng-container i18n="@@clients.new">New client</ng-container>
+  }
+</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <mat-dialog-content class="dialog-form">
+    <mat-form-field>
+      <mat-label i18n="@@clients.name">Name</mat-label>
+      <input matInput formControlName="name" autocomplete="off" cdkFocusInitial />
+      @if (form.controls.name.hasError('required')) {
+        <mat-error i18n="@@validation.required">This field is required</mat-error>
+      } @else if (form.controls.name.hasError('maxlength')) {
+        <mat-error i18n="@@validation.maxLength150">At most 150 characters</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label i18n="@@clients.taxId">Tax id</mat-label>
+      <input matInput formControlName="taxId" class="uppercase" autocomplete="off" />
+      <mat-hint i18n="@@clients.taxIdHint">Spanish CIF, e.g. B83204172</mat-hint>
+      @if (form.controls.taxId.hasError('required')) {
+        <mat-error i18n="@@validation.required">This field is required</mat-error>
+      } @else if (form.controls.taxId.hasError('cif')) {
+        <mat-error i18n="@@clients.taxIdInvalid">This is not a valid CIF</mat-error>
+      } @else if (form.controls.taxId.hasError('duplicated')) {
+        <mat-error i18n="@@clients.taxIdDuplicated">Another client has this tax id</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label i18n="@@clients.sector">Sector</mat-label>
+      <mat-select formControlName="sectorId">
+        @for (sector of sectors.value(); track sector.id) {
+          <mat-option [value]="sector.id">{{ sector.name }}</mat-option>
+        }
+      </mat-select>
+      @if (form.controls.sectorId.hasError('required')) {
+        <mat-error i18n="@@validation.required">This field is required</mat-error>
+      }
+    </mat-form-field>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close i18n="@@common.cancel">Cancel</button>
+    <button mat-flat-button type="submit" [disabled]="saving()" i18n="@@common.save">Save</button>
+  </mat-dialog-actions>
+</form>

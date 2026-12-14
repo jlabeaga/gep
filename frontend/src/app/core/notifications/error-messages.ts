@@ -20,6 +20,11 @@ const MESSAGES: Record<string, string> = {
   VALIDATION_FAILED: $localize`:@@error.VALIDATION_FAILED:Some fields are not valid.`,
   CONCURRENT_MODIFICATION: $localize`:@@error.CONCURRENT_MODIFICATION:Someone else modified this data. Reload and try again.`,
   CURRENT_PASSWORD_INVALID: $localize`:@@error.CURRENT_PASSWORD_INVALID:The current password is not correct.`,
+  INVALID_ARGUMENT: $localize`:@@error.INVALID_ARGUMENT:Some data is not valid.`,
+  DATA_CONFLICT: $localize`:@@error.DATA_CONFLICT:The operation conflicts with existing data. Reload and try again.`,
+  RESOURCE_IN_USE: $localize`:@@error.RESOURCE_IN_USE:It cannot be deleted because other data uses it.`,
+  CODE_DUPLICATED: $localize`:@@error.CODE_DUPLICATED:This code is already used.`,
+  CLIENT_TAX_ID_DUPLICATED: $localize`:@@error.CLIENT_TAX_ID_DUPLICATED:Another client has this tax id.`,
   PASSWORD_TOO_WEAK: $localize`:@@error.PASSWORD_TOO_WEAK:The password needs at least 8 characters, with letters and digits.`,
 };
 
