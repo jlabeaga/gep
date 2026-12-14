@@ -1,0 +1,47 @@
+import { HttpErrorResponse } from '@angular/common/http';
+
+/** Body of every backend error: RFC 9457 ProblemDetail plus a stable `code`. */
+export interface ApiProblem {
+  status: number;
+  detail?: string;
+  code?: string;
+  errors?: { field: string; code: string; message: string }[];
+}
+
+/**
+ * Backend error codes translated in the frontend. The backend never sends user-facing text,
+ * so adding a language only means translating these messages (see docs/adr/0003-build-time-i18n.md).
+ * Features add their own codes here as they appear.
+ */
+const MESSAGES: Record<string, string> = {
+  INVALID_CREDENTIALS: $localize`:@@error.INVALID_CREDENTIALS:Invalid email or password.`,
+  UNAUTHENTICATED: $localize`:@@error.UNAUTHENTICATED:You need to log in.`,
+  ACCESS_DENIED: $localize`:@@error.ACCESS_DENIED:You are not allowed to perform this operation.`,
+  VALIDATION_FAILED: $localize`:@@error.VALIDATION_FAILED:Some fields are not valid.`,
+  CONCURRENT_MODIFICATION: $localize`:@@error.CONCURRENT_MODIFICATION:Someone else modified this data. Reload and try again.`,
+  CURRENT_PASSWORD_INVALID: $localize`:@@error.CURRENT_PASSWORD_INVALID:The current password is not correct.`,
+  PASSWORD_TOO_WEAK: $localize`:@@error.PASSWORD_TOO_WEAK:The password needs at least 8 characters, with letters and digits.`,
+};
+
+export function problemOf(error: HttpErrorResponse): ApiProblem | null {
+  const body: unknown = error.error;
+  return body && typeof body === 'object' && 'status' in body ? (body as ApiProblem) : null;
+}
+
+/** User-facing, translated message for an HTTP error. */
+export function errorMessage(error: HttpErrorResponse): string {
+  const code = problemOf(error)?.code;
+  if (code && MESSAGES[code]) {
+    return MESSAGES[code];
+  }
+  if (error.status === 0) {
+    return $localize`:@@error.network:The server cannot be reached. Check your connection.`;
+  }
+  if (error.status === 404) {
+    return $localize`:@@error.notFound:The requested data does not exist.`;
+  }
+  if (error.status === 403) {
+    return MESSAGES['ACCESS_DENIED'];
+  }
+  return $localize`:@@error.unexpected:Unexpected error. Please try again later.`;
+}

@@ -37,6 +37,16 @@ cd frontend && npm run start:es                # Spanish
 - Swagger UI: http://localhost:8080/swagger-ui.html
 - Health: http://localhost:8080/actuator/health
 
+### Demo users
+
+The database migrations load sample data, including these users (password `password` for all of them):
+
+| Email                  | Role     |
+|------------------------|----------|
+| `admin@gep.example`    | ADMIN    |
+| `manager@gep.example`  | MANAGER  |
+| `employee@gep.example` | EMPLOYEE |
+
 ## Tests
 
 ```bash
