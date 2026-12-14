@@ -1,4 +1,4 @@
-@catalogData
+@testData
 Feature: Clients
   Client companies hire projects. Each one belongs to a business sector and is identified
   by its Spanish tax id (CIF), which is validated with its control character.

@@ -25,6 +25,8 @@ const MESSAGES: Record<string, string> = {
   RESOURCE_IN_USE: $localize`:@@error.RESOURCE_IN_USE:It cannot be deleted because other data uses it.`,
   CODE_DUPLICATED: $localize`:@@error.CODE_DUPLICATED:This code is already used.`,
   CLIENT_TAX_ID_DUPLICATED: $localize`:@@error.CLIENT_TAX_ID_DUPLICATED:Another client has this tax id.`,
+  EMPLOYEE_EMAIL_DUPLICATED: $localize`:@@error.EMPLOYEE_EMAIL_DUPLICATED:Another employee has this email.`,
+  EMPLOYEE_NATIONAL_ID_DUPLICATED: $localize`:@@error.EMPLOYEE_NATIONAL_ID_DUPLICATED:Another employee has this national id.`,
   PASSWORD_TOO_WEAK: $localize`:@@error.PASSWORD_TOO_WEAK:The password needs at least 8 characters, with letters and digits.`,
 };
 

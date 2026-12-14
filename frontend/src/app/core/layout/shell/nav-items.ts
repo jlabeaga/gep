@@ -15,6 +15,12 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { path: '/', icon: 'home', label: $localize`:@@nav.home:Home`, exact: true },
   {
+    path: '/employees',
+    icon: 'badge',
+    label: $localize`:@@nav.employees:Employees`,
+    role: SecurityRole.MANAGER,
+  },
+  {
     path: '/clients',
     icon: 'business',
     label: $localize`:@@nav.clients:Clients`,

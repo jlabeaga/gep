@@ -1,4 +1,4 @@
-@catalogData
+@testData
 Feature: Catalogs
   Departments, sectors and activities are small "code + name" catalogs.
   Every user can read them because forms need them; only administrators can change them.
