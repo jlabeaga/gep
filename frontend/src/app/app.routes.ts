@@ -85,6 +85,42 @@ export const routes: Routes = [
         ],
       },
       {
+        path: 'projects',
+        canMatch: [roleGuard(SecurityRole.MANAGER)],
+        children: [
+          {
+            path: '',
+            loadComponent: () =>
+              import('./features/projects/project-list/project-list').then((m) => m.ProjectList),
+            title: $localize`:@@route.projects:Projects`,
+          },
+          {
+            path: 'new',
+            canMatch: [roleGuard(SecurityRole.ADMIN)],
+            canDeactivate: [unsavedChangesGuard],
+            loadComponent: () =>
+              import('./features/projects/project-form/project-form').then((m) => m.ProjectForm),
+            title: $localize`:@@route.newProject:New project`,
+          },
+          {
+            path: ':id/assignments',
+            loadComponent: () =>
+              import('./features/projects/project-assignments/project-assignments').then(
+                (m) => m.ProjectAssignments,
+              ),
+            title: $localize`:@@route.assignments:Assignments`,
+          },
+          {
+            path: ':id',
+            canMatch: [roleGuard(SecurityRole.ADMIN)],
+            canDeactivate: [unsavedChangesGuard],
+            loadComponent: () =>
+              import('./features/projects/project-form/project-form').then((m) => m.ProjectForm),
+            title: $localize`:@@route.editProject:Edit project`,
+          },
+        ],
+      },
+      {
         path: 'clients',
         canMatch: [roleGuard(SecurityRole.ADMIN)],
         loadComponent: () =>

@@ -100,6 +100,68 @@
         }
       }
     },
+    "/api/projects/{id}" : {
+      "get" : {
+        "tags" : [ "Projects" ],
+        "operationId" : "getProject",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProjectResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "Projects" ],
+        "operationId" : "updateProject",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ProjectRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProjectResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/employees/{id}" : {
       "get" : {
         "tags" : [ "Employees" ],
@@ -472,6 +534,177 @@
         }
       }
     },
+    "/api/projects" : {
+      "get" : {
+        "tags" : [ "Projects" ],
+        "summary" : "Searches projects, one page at a time",
+        "operationId" : "searchProjects",
+        "parameters" : [ {
+          "name" : "search",
+          "in" : "query",
+          "description" : "Words to find in the code or the name",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "clientId",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "openOn",
+          "in" : "query",
+          "description" : "Only projects open on this date",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "name" : "page",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 0
+          }
+        }, {
+          "name" : "size",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 20
+          }
+        }, {
+          "name" : "sort",
+          "in" : "query",
+          "description" : "code, name, startDate or endDate",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "default" : "code"
+          }
+        }, {
+          "name" : "direction",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "$ref" : "#/components/schemas/SortDirection",
+            "default" : "ASC"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageResponseProjectResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "Projects" ],
+        "operationId" : "createProject",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ProjectRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProjectResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}/assignments" : {
+      "get" : {
+        "tags" : [ "Assignments" ],
+        "operationId" : "listProjectAssignments",
+        "parameters" : [ {
+          "name" : "projectId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/AssignmentResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "Assignments" ],
+        "operationId" : "assignEmployee",
+        "parameters" : [ {
+          "name" : "projectId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AssignmentRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AssignmentResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/employees" : {
       "get" : {
         "tags" : [ "Employees" ],
@@ -823,6 +1056,28 @@
         }
       }
     },
+    "/api/employees/me/assignments" : {
+      "get" : {
+        "tags" : [ "Assignments" ],
+        "summary" : "Projects the logged in user is assigned to",
+        "operationId" : "listMyAssignments",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/AssignmentResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/employees/email-availability" : {
       "get" : {
         "tags" : [ "Employees" ],
@@ -876,6 +1131,34 @@
           }
         }
       }
+    },
+    "/api/projects/{projectId}/assignments/{assignmentId}" : {
+      "delete" : {
+        "tags" : [ "Assignments" ],
+        "operationId" : "unassignEmployee",
+        "parameters" : [ {
+          "name" : "projectId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "assignmentId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        }
+      }
     }
   },
   "components" : {
@@ -922,6 +1205,119 @@
           }
         },
         "required" : [ "code", "id", "name", "version" ]
+      },
+      "JobRole" : {
+        "type" : "string",
+        "enum" : [ "DEV_JUNIOR", "DEV_SENIOR", "QA_JUNIOR", "QA_SENIOR", "ANALYST", "SCRUM_MASTER", "TEAM_LEADER", "PM" ]
+      },
+      "ProjectRateRequest" : {
+        "type" : "object",
+        "properties" : {
+          "jobRole" : {
+            "$ref" : "#/components/schemas/JobRole"
+          },
+          "hourlyRate" : {
+            "type" : "number",
+            "maximum" : 9999.99,
+            "minimum" : 0
+          }
+        },
+        "required" : [ "hourlyRate", "jobRole" ]
+      },
+      "ProjectRequest" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string",
+            "minLength" : 1,
+            "pattern" : "^[A-Za-z0-9][A-Za-z0-9_-]{1,19}$"
+          },
+          "name" : {
+            "type" : "string",
+            "maxLength" : 150,
+            "minLength" : 0
+          },
+          "clientId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "startDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "endDate" : {
+            "type" : "string",
+            "format" : "date",
+            "description" : "Empty for open-ended projects"
+          },
+          "rates" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ProjectRateRequest"
+            },
+            "maxItems" : 8,
+            "minItems" : 0
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "Version read from the server. Required when updating (optimistic locking)."
+          }
+        },
+        "required" : [ "clientId", "code", "name", "rates", "startDate" ]
+      },
+      "ProjectRateResponse" : {
+        "type" : "object",
+        "properties" : {
+          "jobRole" : {
+            "$ref" : "#/components/schemas/JobRole"
+          },
+          "hourlyRate" : {
+            "type" : "number"
+          }
+        },
+        "required" : [ "hourlyRate", "jobRole" ]
+      },
+      "ProjectResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "clientId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "clientName" : {
+            "type" : "string"
+          },
+          "startDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "endDate" : {
+            "type" : [ "string", "null" ],
+            "format" : "date"
+          },
+          "rates" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ProjectRateResponse"
+            }
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "clientId", "clientName", "code", "endDate", "id", "name", "rates", "startDate", "version" ]
       },
       "EmployeeRequest" : {
         "type" : "object",
@@ -974,10 +1370,6 @@
           }
         },
         "required" : [ "departmentId", "email", "firstName", "hireDate", "hourlyCost", "jobRole", "lastName", "nationalId" ]
-      },
-      "JobRole" : {
-        "type" : "string",
-        "enum" : [ "DEV_JUNIOR", "DEV_SENIOR", "QA_JUNIOR", "QA_SENIOR", "ANALYST", "SCRUM_MASTER", "TEAM_LEADER", "PM" ]
       },
       "EmployeeResponse" : {
         "type" : "object",
@@ -1098,6 +1490,63 @@
         },
         "required" : [ "currentPassword", "newPassword" ]
       },
+      "AssignmentRequest" : {
+        "type" : "object",
+        "properties" : {
+          "employeeId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "startDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "endDate" : {
+            "type" : "string",
+            "format" : "date",
+            "description" : "Empty: until further notice"
+          }
+        },
+        "required" : [ "employeeId", "startDate" ]
+      },
+      "AssignmentResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "projectId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "projectCode" : {
+            "type" : "string"
+          },
+          "projectName" : {
+            "type" : "string"
+          },
+          "employeeId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "employeeName" : {
+            "type" : "string"
+          },
+          "employeeJobRole" : {
+            "$ref" : "#/components/schemas/JobRole"
+          },
+          "startDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "endDate" : {
+            "type" : [ "string", "null" ],
+            "format" : "date"
+          }
+        },
+        "required" : [ "employeeId", "employeeJobRole", "employeeName", "endDate", "id", "projectCode", "projectId", "projectName", "startDate" ]
+      },
       "LoginRequest" : {
         "type" : "object",
         "properties" : {
@@ -1155,6 +1604,34 @@
       "SortDirection" : {
         "type" : "string",
         "enum" : [ "ASC", "DESC" ]
+      },
+      "PageResponseProjectResponse" : {
+        "type" : "object",
+        "properties" : {
+          "content" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ProjectResponse"
+            }
+          },
+          "page" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "totalElements" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "totalPages" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "content", "page", "size", "totalElements", "totalPages" ]
       },
       "PageResponseEmployeeResponse" : {
         "type" : "object",

@@ -7,6 +7,7 @@ import com.example.gep.domain.employee.NationalId;
 import com.example.gep.domain.shared.Email;
 import com.example.gep.domain.shared.PageQuery;
 import com.example.gep.domain.shared.PageResult;
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -45,6 +46,11 @@ class EmployeePersistenceAdapter implements EmployeeRepository {
     @Override
     public Optional<Employee> findById(Long id) {
         return repository.findById(id).map(mapper::toDomain);
+    }
+
+    @Override
+    public List<Employee> findAllById(Collection<Long> ids) {
+        return repository.findAllById(ids).stream().map(mapper::toDomain).toList();
     }
 
     @Override

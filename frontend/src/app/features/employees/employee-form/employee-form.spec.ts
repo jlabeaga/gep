@@ -4,7 +4,7 @@ import { Router, provideRouter } from '@angular/router';
 import { EmployeeResponse, JobRole } from '../../../core/api';
 import { provideHttpTesting } from '../../../../testing/http-testing';
 import { EMAIL_CHECK_DEBOUNCE_MS } from '../email-available.validator';
-import { EmployeeForm, parseIsoDate, toIsoDate } from './employee-form';
+import { EmployeeForm } from './employee-form';
 
 const MARTA: EmployeeResponse = {
   id: 3,
@@ -172,10 +172,5 @@ describe('EmployeeForm', () => {
     input.dispatchEvent(new Event('input'));
 
     expect(component.hasUnsavedChanges()).toBe(true);
-  });
-
-  it('converts dates without time zone shifts', () => {
-    expect(toIsoDate(new Date(2026, 11, 31, 23, 30))).toBe('2026-12-31');
-    expect(parseIsoDate('2026-01-01')).toEqual(new Date(2026, 0, 1));
   });
 });

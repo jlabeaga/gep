@@ -1,5 +1,7 @@
 export * from './activities.service';
 import { ActivitiesService } from './activities.service';
+export * from './assignments.service';
+import { AssignmentsService } from './assignments.service';
 export * from './auth.service';
 import { AuthService } from './auth.service';
 export * from './clients.service';
@@ -8,6 +10,8 @@ export * from './departments.service';
 import { DepartmentsService } from './departments.service';
 export * from './employees.service';
 import { EmployeesService } from './employees.service';
+export * from './projects.service';
+import { ProjectsService } from './projects.service';
 export * from './sectors.service';
 import { SectorsService } from './sectors.service';
-export const APIS = [ActivitiesService, AuthService, ClientsService, DepartmentsService, EmployeesService, SectorsService];
+export const APIS = [ActivitiesService, AssignmentsService, AuthService, ClientsService, DepartmentsService, EmployeesService, ProjectsService, SectorsService];
