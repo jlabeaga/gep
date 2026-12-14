@@ -21,7 +21,14 @@
           @if (badge(item); as count) {
             <!-- The inner span keeps its own colours: the list styles colour the meta slot -->
             <span matListItemMeta>
-              <span class="nav-badge" [attr.data-testid]="'badge-' + item.badge">{{ count }}</span>
+              <span
+                class="nav-badge"
+                aria-hidden="true"
+                [attr.data-testid]="'badge-' + item.badge"
+                >{{ count }}</span
+              >
+              <!-- Screen readers hear "2 pending" instead of a bare number -->
+              <span class="visually-hidden" i18n="@@nav.badge">{{ count }} pending</span>
             </span>
           }
         </a>

@@ -8,14 +8,15 @@ import { USERS, login, menuLink } from './support/session';
 const suffix = Date.now().toString(36).toUpperCase();
 
 test.describe('Catalogs and clients', () => {
-  test('only administrators see the administration menu', async ({ page }) => {
+  test('only administrators see the administration menu', async ({ page, baseURL }) => {
     await login(page, USERS.manager);
 
     await expect(menuLink(page, 'Departments')).toHaveCount(0);
 
     // A direct URL doesn't help either: the route doesn't match, so the router goes home
     await page.goto('./catalogs/departments');
-    await expect(page).toHaveURL(/:\d+\/$/);
+    // Home is the base URL: / with ng serve, /en/ with the production build
+    await expect(page).toHaveURL(baseURL!);
   });
 
   test('an administrator creates, renames and deletes a department', async ({ page }) => {

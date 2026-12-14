@@ -20,7 +20,7 @@ access + refresh tokens. This project favours a simple, easy-to-follow setup.
 
 ## Consequences and risks
 - **XSS**: any script running in the page can read `localStorage` and steal the token. Mitigations: Angular escapes
-  bindings by default, no `innerHTML` with user data, and a Content-Security-Policy in nginx (phase 7).
+  bindings by default, no `innerHTML` with user data, and a Content-Security-Policy in nginx ([ADR 0005](0005-container-images-and-nginx.md)).
   A more robust design keeps a short-lived access token in memory and a refresh token in an `HttpOnly`,
   `SameSite=Strict` cookie.
 - **No revocation**: a stolen token is valid until it expires. Deactivating a user blocks new logins only.
