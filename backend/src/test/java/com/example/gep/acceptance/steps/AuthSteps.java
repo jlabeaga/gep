@@ -49,7 +49,7 @@ public class AuthSteps {
                 .exchange()
                 .returnResult(String.class);
         context.lastResponse(result.getStatus().value(), result.getResponseBody());
-        context.token(result.getStatus().is2xxSuccessful() ? context.read("$.accessToken") : null);
+        context.token(result.getStatus().is2xxSuccessful() ? (String) context.read("$.accessToken") : null);
     }
 
     @When("I change my password from {string} to {string}")

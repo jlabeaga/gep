@@ -1,0 +1,39 @@
+<h2 mat-dialog-title>
+  @if (data.item) {
+    <ng-container i18n="@@catalog.edit">Edit {{ data.singular }}</ng-container>
+  } @else {
+    <ng-container i18n="@@catalog.new">New {{ data.singular }}</ng-container>
+  }
+</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <mat-dialog-content class="dialog-form">
+    <mat-form-field>
+      <mat-label i18n="@@catalog.code">Code</mat-label>
+      <input matInput formControlName="code" class="uppercase" autocomplete="off" cdkFocusInitial />
+      <mat-hint i18n="@@catalog.codeHint">2 to 20 letters, digits, "-" or "_"</mat-hint>
+      @if (form.controls.code.hasError('required')) {
+        <mat-error i18n="@@validation.required">This field is required</mat-error>
+      } @else if (form.controls.code.hasError('pattern')) {
+        <mat-error i18n="@@catalog.codeHint">2 to 20 letters, digits, "-" or "_"</mat-error>
+      } @else if (form.controls.code.hasError('duplicated')) {
+        <mat-error i18n="@@catalog.codeDuplicated">This code is already used</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label i18n="@@catalog.name">Name</mat-label>
+      <input matInput formControlName="name" autocomplete="off" />
+      @if (form.controls.name.hasError('required')) {
+        <mat-error i18n="@@validation.required">This field is required</mat-error>
+      } @else if (form.controls.name.hasError('maxlength')) {
+        <mat-error i18n="@@validation.maxLength100">At most 100 characters</mat-error>
+      }
+    </mat-form-field>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close i18n="@@common.cancel">Cancel</button>
+    <button mat-flat-button type="submit" [disabled]="saving()" i18n="@@common.save">Save</button>
+  </mat-dialog-actions>
+</form>

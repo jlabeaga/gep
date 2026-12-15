@@ -1,3 +1,11 @@
+export * from './activities.service';
+import { ActivitiesService } from './activities.service';
 export * from './auth.service';
 import { AuthService } from './auth.service';
-export const APIS = [AuthService];
+export * from './clients.service';
+import { ClientsService } from './clients.service';
+export * from './departments.service';
+import { DepartmentsService } from './departments.service';
+export * from './sectors.service';
+import { SectorsService } from './sectors.service';
+export const APIS = [ActivitiesService, AuthService, ClientsService, DepartmentsService, SectorsService];

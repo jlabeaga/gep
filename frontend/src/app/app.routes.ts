@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
-import { authGuard, guestGuard } from './core/auth/guards';
+import { authGuard, guestGuard, roleGuard } from './core/auth/guards';
+import { isCatalogKind } from './features/catalogs/catalog-kind';
 import { Shell } from './core/layout/shell/shell';
+import { SecurityRole } from './core/api';
 
 /**
  * Top-level routes. Feature pages are lazy loaded with `loadComponent` / `loadChildren`, so each
@@ -33,6 +35,25 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/auth/change-password/change-password').then((m) => m.ChangePassword),
         title: $localize`:@@route.changePassword:Change password`,
+      },
+      {
+        // :kind arrives as the `kind` input of CatalogPage. The second canMatch function only
+        // matches known kinds, so /catalogs/whatever falls through to the not found page.
+        path: 'catalogs/:kind',
+        canMatch: [
+          roleGuard(SecurityRole.ADMIN),
+          (_route, segments) => isCatalogKind(segments[1]?.path),
+        ],
+        loadComponent: () =>
+          import('./features/catalogs/catalog-page/catalog-page').then((m) => m.CatalogPage),
+        title: $localize`:@@route.catalogs:Catalogs`,
+      },
+      {
+        path: 'clients',
+        canMatch: [roleGuard(SecurityRole.ADMIN)],
+        loadComponent: () =>
+          import('./features/clients/client-list/client-list').then((m) => m.ClientList),
+        title: $localize`:@@route.clients:Clients`,
       },
     ],
   },
