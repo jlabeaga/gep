@@ -1,0 +1,8 @@
+# Store text files with LF in the repository and check them out with LF on every OS,
+# so generated files (OpenAPI contract, API client) are byte-identical on Windows and CI.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.jar binary
+*.png binary
+*.ico binary

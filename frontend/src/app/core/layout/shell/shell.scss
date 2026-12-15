@@ -1,0 +1,32 @@
+.shell {
+  height: 100%;
+}
+
+.shell__sidenav {
+  width: 240px;
+}
+
+.shell__toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--mat-sys-surface-container);
+}
+
+.shell__title {
+  font: var(--mat-sys-title-large);
+}
+
+.shell__spacer {
+  flex: 1 1 auto;
+}
+
+.shell__content {
+  padding: 24px;
+}
+
+@media (max-width: 599px) {
+  .shell__content {
+    padding: 12px;
+  }
+}
