@@ -85,6 +85,39 @@ export const routes: Routes = [
         ],
       },
       {
+        path: 'timesheets',
+        children: [
+          { path: '', pathMatch: 'full', redirectTo: 'mine' },
+          {
+            path: 'mine',
+            loadComponent: () =>
+              import('./features/timesheets/my-timesheet/my-timesheet').then((m) => m.MyTimesheet),
+            canDeactivate: [unsavedChangesGuard],
+            // Moving to another week only changes ?week=: run the guard then too
+            runGuardsAndResolvers: 'paramsOrQueryParamsChange',
+            title: $localize`:@@route.myTimesheet:My timesheet`,
+          },
+          {
+            path: 'review',
+            canMatch: [roleGuard(SecurityRole.MANAGER)],
+            loadComponent: () =>
+              import('./features/timesheets/timesheet-review/timesheet-review').then(
+                (m) => m.TimesheetReview,
+              ),
+            title: $localize`:@@route.timesheetReview:Timesheet review`,
+          },
+          {
+            path: ':id',
+            canMatch: [roleGuard(SecurityRole.MANAGER)],
+            loadComponent: () =>
+              import('./features/timesheets/timesheet-detail/timesheet-detail').then(
+                (m) => m.TimesheetDetail,
+              ),
+            title: $localize`:@@route.timesheet:Timesheet`,
+          },
+        ],
+      },
+      {
         path: 'projects',
         canMatch: [roleGuard(SecurityRole.MANAGER)],
         children: [

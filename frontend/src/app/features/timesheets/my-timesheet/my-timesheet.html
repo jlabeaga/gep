@@ -1,0 +1,230 @@
+<header class="page-header">
+  <h1 i18n="@@timesheets.myTitle">My timesheet</h1>
+</header>
+
+<div class="layout">
+  <section class="week">
+    <div class="week-nav">
+      <button
+        mat-icon-button
+        (click)="goToWeek(-1)"
+        i18n-aria-label="@@timesheets.previousWeek"
+        aria-label="Previous week"
+        i18n-matTooltip="@@timesheets.previousWeek"
+        matTooltip="Previous week"
+      >
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+      <h2 class="week-nav__title" data-testid="week-title">
+        {{ days()[0] | date: 'mediumDate' }} – {{ days()[6] | date: 'mediumDate' }}
+      </h2>
+      <button
+        mat-icon-button
+        (click)="goToWeek(1)"
+        i18n-aria-label="@@timesheets.nextWeek"
+        aria-label="Next week"
+        i18n-matTooltip="@@timesheets.nextWeek"
+        matTooltip="Next week"
+      >
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+      @if (!isCurrentWeek()) {
+        <button mat-button (click)="goToCurrentWeek()" i18n="@@timesheets.thisWeek">
+          This week
+        </button>
+      }
+      @if (timesheet.value(); as current) {
+        <gep-timesheet-status-chip class="week-nav__status" [status]="current.status" />
+      }
+    </div>
+
+    @if (timesheet.value()?.rejectionReason; as reason) {
+      <mat-card class="rejection" appearance="outlined" role="alert">
+        <mat-card-content>
+          <mat-icon>feedback</mat-icon>
+          <div>
+            <strong i18n="@@timesheets.rejectedBecause">Rejected by your manager:</strong>
+            {{ reason }}
+          </div>
+        </mat-card-content>
+      </mat-card>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <div class="grid-scroll">
+        <table class="grid" formArrayName="lines">
+          <thead>
+            <tr>
+              <th class="grid__label" scope="col" i18n="@@timesheets.chargedTo">Charged to</th>
+              @for (day of days(); track day; let index = $index) {
+                <th scope="col" [class.weekend]="index >= 5">
+                  <span class="grid__weekday">{{ day | date: 'EEE' }}</span>
+                  <span class="grid__date">{{ day | date: 'd MMM' }}</span>
+                </th>
+              }
+              <th scope="col" class="grid__total" i18n="@@timesheets.total">Total</th>
+              <th scope="col">
+                <span class="cdk-visually-hidden" i18n="@@common.actions">Actions</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (line of lines.controls; track line; let row = $index) {
+              <tr [formGroupName]="row" data-testid="timesheet-line">
+                <th scope="row" class="grid__label">
+                  <span class="grid__name">{{ lineName(row).label }}</span>
+                  @if (lineName(row).detail; as detail) {
+                    <span class="grid__detail">{{ detail }}</span>
+                  }
+                </th>
+                @for (cell of line.controls.hours.controls; track $index; let day = $index) {
+                  <td [class.weekend]="day >= 5">
+                    <input
+                      class="cell"
+                      type="number"
+                      inputmode="decimal"
+                      min="0"
+                      max="12"
+                      step="0.5"
+                      [formControl]="cell"
+                      [class.cell--invalid]="cell.invalid"
+                      [attr.aria-label]="lineName(row).label + ' ' + (days()[day] | date: 'EEEE d')"
+                    />
+                  </td>
+                }
+                <td class="grid__total">{{ lineTotals()[row] | number: '1.0-1' }}</td>
+                <td>
+                  @if (editable()) {
+                    <button
+                      mat-icon-button
+                      type="button"
+                      (click)="removeLine(row)"
+                      i18n-aria-label="@@timesheets.removeLine"
+                      aria-label="Remove line"
+                      i18n-matTooltip="@@timesheets.removeLine"
+                      matTooltip="Remove line"
+                    >
+                      <mat-icon>close</mat-icon>
+                    </button>
+                  }
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td class="grid__empty" colspan="10" i18n="@@timesheets.noLines">
+                  No hours this week yet. Add a project, an activity or vacation.
+                </td>
+              </tr>
+            }
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" class="grid__label" i18n="@@timesheets.dayTotal">Day total</th>
+              @for (total of dayTotals(); track $index; let day = $index) {
+                <td
+                  class="grid__total"
+                  [class.weekend]="day >= 5"
+                  [class.grid__total--over]="total > 12"
+                  data-testid="day-total"
+                >
+                  {{ total | number: '1.0-1' }}
+                </td>
+              }
+              <td class="grid__total grid__week-total" data-testid="week-total">
+                {{ weekTotal() | number: '1.0-1' }}
+              </td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      @if (lines.hasError('dayLimit')) {
+        <p class="form-error" role="alert" i18n="@@timesheets.dayLimit">
+          A day can't have more than 12 hours.
+        </p>
+      }
+      @if (form.invalid && !lines.hasError('dayLimit')) {
+        <p class="form-error" role="alert" i18n="@@timesheets.invalidHours">
+          Hours go from 0 to 12 in steps of half an hour.
+        </p>
+      }
+
+      @if (editable()) {
+        <div class="actions">
+          <button mat-stroked-button type="button" [matMenuTriggerFor]="addMenu">
+            <mat-icon>add</mat-icon>
+            <ng-container i18n="@@timesheets.addLine">Add line</ng-container>
+          </button>
+          <span class="actions__spacer"></span>
+          @if (timesheet.value()?.id) {
+            <button mat-button type="button" (click)="discard()" i18n="@@timesheets.discard">
+              Discard week
+            </button>
+          }
+          <button mat-stroked-button type="submit" [disabled]="saving()" i18n="@@common.save">
+            Save
+          </button>
+          <button
+            mat-flat-button
+            type="button"
+            (click)="submit()"
+            [disabled]="saving() || weekTotal() === 0"
+          >
+            <mat-icon>send</mat-icon>
+            <ng-container i18n="@@timesheets.submit">Submit</ng-container>
+          </button>
+        </div>
+      }
+    </form>
+
+    <mat-menu #addMenu="matMenu">
+      @if (projectOptions().length) {
+        <div class="menu-heading" i18n="@@timesheets.myProjects">My projects</div>
+        @for (option of projectOptions(); track option.id) {
+          <button mat-menu-item (click)="addLine(option)">
+            <mat-icon>work</mat-icon>
+            <span>{{ option.label }} · {{ option.detail }}</span>
+          </button>
+        }
+      }
+      @if (activityOptions().length) {
+        <div class="menu-heading" i18n="@@timesheets.activities">Activities</div>
+        @for (option of activityOptions(); track option.id) {
+          <button mat-menu-item (click)="addLine(option)">
+            <mat-icon>school</mat-icon>
+            <span>{{ option.label }}</span>
+          </button>
+        }
+      }
+      @if (canAddVacation()) {
+        <button mat-menu-item (click)="addLine(null)">
+          <mat-icon>beach_access</mat-icon>
+          <span i18n="@@timesheets.vacation">Vacation</span>
+        </button>
+      }
+    </mat-menu>
+  </section>
+
+  <aside class="history">
+    <h2 i18n="@@timesheets.recentWeeks">Recent weeks</h2>
+    <ul class="history__list">
+      @for (item of history.value()?.content; track item.id) {
+        <li>
+          <a
+            routerLink="."
+            [queryParams]="{ week: item.weekStart }"
+            [class.history__item--current]="item.weekStart === weekStart()"
+            class="history__item"
+          >
+            <span>{{ item.weekStart | date: 'd MMM y' }}</span>
+            <span class="history__hours">{{ item.totalHours | number: '1.0-1' }} h</span>
+            <gep-timesheet-status-chip [status]="item.status" />
+          </a>
+        </li>
+      } @empty {
+        <li class="muted" i18n="@@timesheets.noHistory">No saved weeks yet.</li>
+      }
+    </ul>
+  </aside>
+</div>

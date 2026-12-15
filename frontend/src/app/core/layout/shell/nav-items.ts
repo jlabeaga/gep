@@ -15,6 +15,17 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { path: '/', icon: 'home', label: $localize`:@@nav.home:Home`, exact: true },
   {
+    path: '/timesheets/mine',
+    icon: 'edit_calendar',
+    label: $localize`:@@nav.myTimesheet:My timesheet`,
+  },
+  {
+    path: '/timesheets/review',
+    icon: 'fact_check',
+    label: $localize`:@@nav.timesheetReview:Timesheet review`,
+    role: SecurityRole.MANAGER,
+  },
+  {
     path: '/employees',
     icon: 'badge',
     label: $localize`:@@nav.employees:Employees`,

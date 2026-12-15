@@ -31,6 +31,13 @@ const MESSAGES: Record<string, string> = {
   EMPLOYEE_INACTIVE: $localize`:@@error.EMPLOYEE_INACTIVE:Inactive employees cannot be assigned to projects.`,
   ASSIGNMENT_OUTSIDE_PROJECT_PERIOD: $localize`:@@error.ASSIGNMENT_OUTSIDE_PROJECT_PERIOD:The assignment must be inside the project period.`,
   ASSIGNMENT_OVERLAPS: $localize`:@@error.ASSIGNMENT_OVERLAPS:The employee is already assigned to the project in that period.`,
+  TIMESHEET_NOT_EDITABLE: $localize`:@@error.TIMESHEET_NOT_EDITABLE:This timesheet can no longer be changed.`,
+  TIMESHEET_INVALID_TRANSITION: $localize`:@@error.TIMESHEET_INVALID_TRANSITION:The timesheet is not in a status that allows this action.`,
+  TIMESHEET_EMPTY: $localize`:@@error.TIMESHEET_EMPTY:An empty week cannot be submitted.`,
+  TIMESHEET_DAY_LIMIT_EXCEEDED: $localize`:@@error.TIMESHEET_DAY_LIMIT_EXCEEDED:A day cannot have more than 12 hours.`,
+  TIMESHEET_DUPLICATED_LINE: $localize`:@@error.TIMESHEET_DUPLICATED_LINE:The same project or activity appears twice.`,
+  TIMESHEET_RATE_MISSING: $localize`:@@error.TIMESHEET_RATE_MISSING:A project of this timesheet has no hourly rate for the employee's job role. Add it to the project first.`,
+  TIMESHEET_PROJECT_NOT_ASSIGNED: $localize`:@@error.TIMESHEET_PROJECT_NOT_ASSIGNED:There are hours in a project you are not assigned to on that day.`,
   PASSWORD_TOO_WEAK: $localize`:@@error.PASSWORD_TOO_WEAK:The password needs at least 8 characters, with letters and digits.`,
 };
 

@@ -14,4 +14,6 @@ export * from './projects.service';
 import { ProjectsService } from './projects.service';
 export * from './sectors.service';
 import { SectorsService } from './sectors.service';
-export const APIS = [ActivitiesService, AssignmentsService, AuthService, ClientsService, DepartmentsService, EmployeesService, ProjectsService, SectorsService];
+export * from './timesheets.service';
+import { TimesheetsService } from './timesheets.service';
+export const APIS = [ActivitiesService, AssignmentsService, AuthService, ClientsService, DepartmentsService, EmployeesService, ProjectsService, SectorsService, TimesheetsService];

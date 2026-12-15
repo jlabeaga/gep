@@ -8,6 +8,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
  * Features tagged {@code @testData} follow a naming convention for what they create, and this hook
  * deletes it after each scenario (children first, because of the foreign keys):
  * <ul>
+ *   <li>timesheets of weeks from 2030 on (the scenarios use future weeks, never the sample data)</li>
  *   <li>projects whose code starts with {@code TEST} (with their rates and assignments)</li>
  *   <li>assignments of test employees</li>
  *   <li>employees with an email starting with {@code test.}</li>
@@ -25,6 +26,7 @@ public class TestDataCleanupSteps {
 
     @After("@testData")
     public void deleteTestData() {
+        jdbc.update("delete from timesheet where week_start >= date '2030-01-01'"); // lines: on delete cascade
         jdbc.update("""
                 delete from project_assignment
                 where project_id in (select id from project where code like 'TEST%')
