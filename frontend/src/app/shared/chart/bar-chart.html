@@ -1,0 +1,47 @@
+<figure class="chart">
+  <figcaption class="chart__caption">
+    <span>{{ caption() }}</span>
+    <button
+      mat-button
+      type="button"
+      (click)="showTable.set(!showTable())"
+      [attr.aria-pressed]="showTable()"
+    >
+      <mat-icon>{{ showTable() ? 'bar_chart' : 'table_rows' }}</mat-icon>
+      @if (showTable()) {
+        <ng-container i18n="@@chart.showChart">Chart</ng-container>
+      } @else {
+        <ng-container i18n="@@chart.showTable">Table</ng-container>
+      }
+    </button>
+  </figcaption>
+
+  <div class="chart__plot" [hidden]="showTable()" [style.height.px]="height()">
+    <canvas #canvas role="img" [attr.aria-label]="caption()"></canvas>
+  </div>
+
+  @if (showTable()) {
+    <div class="chart__table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            @for (item of series(); track item.label) {
+              <th scope="col">{{ item.label }}</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows(); track $index) {
+            <tr>
+              <th scope="row">{{ row.label }}</th>
+              @for (value of row.values; track $index) {
+                <td>{{ format(value) }}</td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</figure>

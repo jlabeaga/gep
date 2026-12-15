@@ -9,6 +9,2570 @@
     "url" : "http://localhost:8080",
     "description" : "Local"
   } ],
-  "paths" : { },
-  "components" : { }
+  "security" : [ {
+    "bearerAuth" : [ ]
+  } ],
+  "tags" : [ {
+    "name" : "Clients",
+    "description" : "Client companies"
+  }, {
+    "name" : "Auth",
+    "description" : "Login and current user"
+  } ],
+  "paths" : {
+    "/api/timesheets/mine/{weekStart}" : {
+      "get" : {
+        "tags" : [ "Timesheets" ],
+        "summary" : "A week of the logged in employee (an empty draft if it was never saved)",
+        "operationId" : "getMyTimesheet",
+        "parameters" : [ {
+          "name" : "weekStart",
+          "in" : "path",
+          "description" : "Monday of the week",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TimesheetResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "Timesheets" ],
+        "summary" : "Saves all the lines of a week (only while DRAFT or REJECTED)",
+        "operationId" : "saveMyTimesheet",
+        "parameters" : [ {
+          "name" : "weekStart",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/TimesheetRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TimesheetResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "Timesheets" ],
+        "summary" : "Discards a week that is still a draft or was rejected",
+        "operationId" : "discardMyTimesheet",
+        "parameters" : [ {
+          "name" : "weekStart",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        }
+      }
+    },
+    "/api/sectors/{id}" : {
+      "get" : {
+        "tags" : [ "Sectors" ],
+        "operationId" : "getSector",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CatalogItemResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "Sectors" ],
+        "operationId" : "updateSector",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CatalogItemRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CatalogItemResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "Sectors" ],
+        "operationId" : "deleteSector",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        }
+      }
+    },
+    "/api/projects/{id}" : {
+      "get" : {
+        "tags" : [ "Projects" ],
+        "operationId" : "getProject",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProjectResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "Projects" ],
+        "operationId" : "updateProject",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ProjectRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProjectResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/employees/{id}" : {
+      "get" : {
+        "tags" : [ "Employees" ],
+        "operationId" : "getEmployee",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/EmployeeResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "Employees" ],
+        "operationId" : "updateEmployee",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/EmployeeRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/EmployeeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/departments/{id}" : {
+      "get" : {
+        "tags" : [ "Departments" ],
+        "operationId" : "getDepartment",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CatalogItemResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "Departments" ],
+        "operationId" : "updateDepartment",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CatalogItemRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CatalogItemResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "Departments" ],
+        "operationId" : "deleteDepartment",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        }
+      }
+    },
+    "/api/clients/{id}" : {
+      "get" : {
+        "tags" : [ "Clients" ],
+        "operationId" : "getClient",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ClientResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "Clients" ],
+        "operationId" : "updateClient",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ClientRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ClientResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "Clients" ],
+        "operationId" : "deleteClient",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        }
+      }
+    },
+    "/api/auth/password" : {
+      "put" : {
+        "tags" : [ "Auth" ],
+        "summary" : "Changes the password of the authenticated user",
+        "operationId" : "changePassword",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ChangePasswordRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        }
+      }
+    },
+    "/api/activities/{id}" : {
+      "get" : {
+        "tags" : [ "Activities" ],
+        "operationId" : "getActivity",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CatalogItemResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "Activities" ],
+        "operationId" : "updateActivity",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CatalogItemRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CatalogItemResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "Activities" ],
+        "operationId" : "deleteActivity",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        }
+      }
+    },
+    "/api/timesheets/{id}/reject" : {
+      "post" : {
+        "tags" : [ "Timesheets" ],
+        "summary" : "Sends a submitted or approved week back to the employee",
+        "operationId" : "rejectTimesheet",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RejectRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TimesheetResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/timesheets/{id}/invoice" : {
+      "post" : {
+        "tags" : [ "Timesheets" ],
+        "summary" : "Marks an approved week as invoiced (final)",
+        "operationId" : "invoiceTimesheet",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/VersionRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TimesheetResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/timesheets/{id}/approve" : {
+      "post" : {
+        "tags" : [ "Timesheets" ],
+        "summary" : "Approves a submitted week and takes the snapshot of rates and costs",
+        "operationId" : "approveTimesheet",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/VersionRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TimesheetResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/timesheets/mine/{weekStart}/submit" : {
+      "post" : {
+        "tags" : [ "Timesheets" ],
+        "summary" : "Sends a week for approval",
+        "operationId" : "submitMyTimesheet",
+        "parameters" : [ {
+          "name" : "weekStart",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/VersionRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TimesheetResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sectors" : {
+      "get" : {
+        "tags" : [ "Sectors" ],
+        "summary" : "Lists all the sectors ordered by name",
+        "operationId" : "listSectors",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/CatalogItemResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "Sectors" ],
+        "operationId" : "createSector",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CatalogItemRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CatalogItemResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects" : {
+      "get" : {
+        "tags" : [ "Projects" ],
+        "summary" : "Searches projects, one page at a time",
+        "operationId" : "searchProjects",
+        "parameters" : [ {
+          "name" : "search",
+          "in" : "query",
+          "description" : "Words to find in the code or the name",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "clientId",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "openOn",
+          "in" : "query",
+          "description" : "Only projects open on this date",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "name" : "page",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 0
+          }
+        }, {
+          "name" : "size",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 20
+          }
+        }, {
+          "name" : "sort",
+          "in" : "query",
+          "description" : "code, name, startDate or endDate",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "default" : "code"
+          }
+        }, {
+          "name" : "direction",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "$ref" : "#/components/schemas/SortDirection",
+            "default" : "ASC"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageResponseProjectResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "Projects" ],
+        "operationId" : "createProject",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ProjectRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProjectResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}/assignments" : {
+      "get" : {
+        "tags" : [ "Assignments" ],
+        "operationId" : "listProjectAssignments",
+        "parameters" : [ {
+          "name" : "projectId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/AssignmentResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "Assignments" ],
+        "operationId" : "assignEmployee",
+        "parameters" : [ {
+          "name" : "projectId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AssignmentRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AssignmentResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/employees" : {
+      "get" : {
+        "tags" : [ "Employees" ],
+        "summary" : "Searches employees, one page at a time",
+        "operationId" : "searchEmployees",
+        "parameters" : [ {
+          "name" : "search",
+          "in" : "query",
+          "description" : "Words to find in the name, email or national id",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "departmentId",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "active",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        }, {
+          "name" : "page",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 0
+          }
+        }, {
+          "name" : "size",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 20
+          }
+        }, {
+          "name" : "sort",
+          "in" : "query",
+          "description" : "name, email, jobRole, hireDate or hourlyCost",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "default" : "name"
+          }
+        }, {
+          "name" : "direction",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "$ref" : "#/components/schemas/SortDirection",
+            "default" : "ASC"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageResponseEmployeeResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "Employees" ],
+        "operationId" : "hireEmployee",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/EmployeeRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/EmployeeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/employees/{id}/deactivate" : {
+      "post" : {
+        "tags" : [ "Employees" ],
+        "operationId" : "deactivateEmployee",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/EmployeeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/employees/{id}/activate" : {
+      "post" : {
+        "tags" : [ "Employees" ],
+        "operationId" : "activateEmployee",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/EmployeeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/departments" : {
+      "get" : {
+        "tags" : [ "Departments" ],
+        "summary" : "Lists all the departments ordered by name",
+        "operationId" : "listDepartments",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/CatalogItemResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "Departments" ],
+        "operationId" : "createDepartment",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CatalogItemRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CatalogItemResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/clients" : {
+      "get" : {
+        "tags" : [ "Clients" ],
+        "summary" : "Lists all the clients ordered by name, with their sector",
+        "operationId" : "listClients",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ClientResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "Clients" ],
+        "operationId" : "createClient",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ClientRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ClientResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/login" : {
+      "post" : {
+        "tags" : [ "Auth" ],
+        "summary" : "Authenticates with email and password and returns a JWT access token",
+        "operationId" : "login",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/LoginResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ ]
+      }
+    },
+    "/api/activities" : {
+      "get" : {
+        "tags" : [ "Activities" ],
+        "summary" : "Lists all the activities ordered by name",
+        "operationId" : "listActivities",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/CatalogItemResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "Activities" ],
+        "operationId" : "createActivity",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CatalogItemRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CatalogItemResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/timesheets" : {
+      "get" : {
+        "tags" : [ "Timesheets" ],
+        "summary" : "Searches timesheets, most recent weeks first",
+        "operationId" : "searchTimesheets",
+        "parameters" : [ {
+          "name" : "status",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "$ref" : "#/components/schemas/TimesheetStatus"
+          }
+        }, {
+          "name" : "employeeId",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "from",
+          "in" : "query",
+          "description" : "First week (Monday) to include",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "name" : "to",
+          "in" : "query",
+          "description" : "Last week (Monday) to include",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "name" : "page",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 0
+          }
+        }, {
+          "name" : "size",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 20
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageResponseTimesheetSummaryResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/timesheets/{id}" : {
+      "get" : {
+        "tags" : [ "Timesheets" ],
+        "operationId" : "getTimesheet",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TimesheetResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/timesheets/mine" : {
+      "get" : {
+        "tags" : [ "Timesheets" ],
+        "summary" : "Timesheets of the logged in employee, most recent weeks first",
+        "operationId" : "listMyTimesheets",
+        "parameters" : [ {
+          "name" : "page",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 0
+          }
+        }, {
+          "name" : "size",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 10
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageResponseTimesheetSummaryResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reports/profitability" : {
+      "get" : {
+        "tags" : [ "Reports" ],
+        "summary" : "Billable amount, cost, profit and margin per project in a period",
+        "operationId" : "profitabilityReport",
+        "parameters" : [ {
+          "name" : "from",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "name" : "to",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ProfitabilityRowResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reports/hours" : {
+      "get" : {
+        "tags" : [ "Reports" ],
+        "summary" : "Approved hours of a period per project, client or department",
+        "operationId" : "hoursReport",
+        "parameters" : [ {
+          "name" : "groupBy",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/HoursGrouping"
+          }
+        }, {
+          "name" : "from",
+          "in" : "query",
+          "description" : "First day (inclusive)",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "name" : "to",
+          "in" : "query",
+          "description" : "Last day (inclusive); at most a year after from",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/HoursRowResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/employees/me" : {
+      "get" : {
+        "tags" : [ "Employees" ],
+        "summary" : "Returns the employee record of the logged in user",
+        "operationId" : "currentEmployee",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/EmployeeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/employees/me/assignments" : {
+      "get" : {
+        "tags" : [ "Assignments" ],
+        "summary" : "Projects the logged in user is assigned to",
+        "operationId" : "listMyAssignments",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/AssignmentResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/employees/email-availability" : {
+      "get" : {
+        "tags" : [ "Employees" ],
+        "summary" : "Tells whether an email is free, optionally ignoring the employee being edited",
+        "operationId" : "checkEmployeeEmail",
+        "parameters" : [ {
+          "name" : "email",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "excludeId",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/EmailAvailabilityResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboard/team" : {
+      "get" : {
+        "tags" : [ "Reports" ],
+        "summary" : "Company counters and approved hours of the last weeks",
+        "operationId" : "teamDashboard",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TeamDashboardResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboard/me" : {
+      "get" : {
+        "tags" : [ "Reports" ],
+        "summary" : "Counters and recent hours of the logged in employee",
+        "operationId" : "myDashboard",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MyDashboardResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/me" : {
+      "get" : {
+        "tags" : [ "Auth" ],
+        "summary" : "Returns the authenticated user",
+        "operationId" : "me",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/UserResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}/assignments/{assignmentId}" : {
+      "delete" : {
+        "tags" : [ "Assignments" ],
+        "operationId" : "unassignEmployee",
+        "parameters" : [ {
+          "name" : "projectId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "assignmentId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        }
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "EntryType" : {
+        "type" : "string",
+        "enum" : [ "PROJECT", "ACTIVITY", "VACATION" ]
+      },
+      "TimesheetEntryRequest" : {
+        "type" : "object",
+        "properties" : {
+          "date" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "hours" : {
+            "type" : "number"
+          }
+        },
+        "required" : [ "date", "hours" ]
+      },
+      "TimesheetLineRequest" : {
+        "type" : "object",
+        "properties" : {
+          "type" : {
+            "$ref" : "#/components/schemas/EntryType"
+          },
+          "projectId" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "Required for PROJECT lines"
+          },
+          "activityId" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "Required for ACTIVITY lines"
+          },
+          "entries" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TimesheetEntryRequest"
+            },
+            "maxItems" : 7,
+            "minItems" : 0
+          }
+        },
+        "required" : [ "entries", "type" ]
+      },
+      "TimesheetRequest" : {
+        "type" : "object",
+        "properties" : {
+          "lines" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TimesheetLineRequest"
+            },
+            "maxItems" : 30,
+            "minItems" : 0
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "Version read from the server. Required once the week has been saved."
+          }
+        },
+        "required" : [ "lines" ]
+      },
+      "TimesheetEntryResponse" : {
+        "type" : "object",
+        "properties" : {
+          "date" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "hours" : {
+            "type" : "number"
+          }
+        },
+        "required" : [ "date", "hours" ]
+      },
+      "TimesheetLineResponse" : {
+        "type" : "object",
+        "properties" : {
+          "type" : {
+            "$ref" : "#/components/schemas/EntryType"
+          },
+          "projectId" : {
+            "type" : [ "integer", "null" ],
+            "format" : "int64"
+          },
+          "projectCode" : {
+            "type" : [ "string", "null" ]
+          },
+          "projectName" : {
+            "type" : [ "string", "null" ]
+          },
+          "activityId" : {
+            "type" : [ "integer", "null" ],
+            "format" : "int64"
+          },
+          "activityName" : {
+            "type" : [ "string", "null" ]
+          },
+          "entries" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TimesheetEntryResponse"
+            }
+          },
+          "totalHours" : {
+            "type" : "number"
+          },
+          "hourlyRate" : {
+            "type" : [ "number", "null" ],
+            "description" : "Snapshot taken on approval"
+          },
+          "hourlyCost" : {
+            "type" : [ "number", "null" ],
+            "description" : "Snapshot taken on approval"
+          }
+        },
+        "required" : [ "activityId", "activityName", "entries", "hourlyCost", "hourlyRate", "projectCode", "projectId", "projectName", "totalHours", "type" ]
+      },
+      "TimesheetResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : [ "integer", "null" ],
+            "format" : "int64",
+            "description" : "Null while the week has never been saved"
+          },
+          "employeeId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "employeeName" : {
+            "type" : "string"
+          },
+          "weekStart" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "weekEnd" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "status" : {
+            "$ref" : "#/components/schemas/TimesheetStatus"
+          },
+          "rejectionReason" : {
+            "type" : [ "string", "null" ]
+          },
+          "lines" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TimesheetLineResponse"
+            }
+          },
+          "totalHours" : {
+            "type" : "number"
+          },
+          "editable" : {
+            "type" : "boolean",
+            "description" : "Whether the employee can still change the hours"
+          },
+          "version" : {
+            "type" : [ "integer", "null" ],
+            "format" : "int64"
+          }
+        },
+        "required" : [ "editable", "employeeId", "employeeName", "id", "lines", "rejectionReason", "status", "totalHours", "version", "weekEnd", "weekStart" ]
+      },
+      "TimesheetStatus" : {
+        "type" : "string",
+        "enum" : [ "DRAFT", "SUBMITTED", "APPROVED", "REJECTED", "INVOICED" ]
+      },
+      "CatalogItemRequest" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string",
+            "example" : "DEV",
+            "minLength" : 1,
+            "pattern" : "^[A-Za-z0-9][A-Za-z0-9_-]{1,19}$"
+          },
+          "name" : {
+            "type" : "string",
+            "example" : "Software Development",
+            "maxLength" : 100,
+            "minLength" : 0
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "Version read from the server. Required when updating (optimistic locking)."
+          }
+        },
+        "required" : [ "code", "name" ]
+      },
+      "CatalogItemResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "code", "id", "name", "version" ]
+      },
+      "JobRole" : {
+        "type" : "string",
+        "enum" : [ "DEV_JUNIOR", "DEV_SENIOR", "QA_JUNIOR", "QA_SENIOR", "ANALYST", "SCRUM_MASTER", "TEAM_LEADER", "PM" ]
+      },
+      "ProjectRateRequest" : {
+        "type" : "object",
+        "properties" : {
+          "jobRole" : {
+            "$ref" : "#/components/schemas/JobRole"
+          },
+          "hourlyRate" : {
+            "type" : "number",
+            "maximum" : 9999.99,
+            "minimum" : 0
+          }
+        },
+        "required" : [ "hourlyRate", "jobRole" ]
+      },
+      "ProjectRequest" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string",
+            "minLength" : 1,
+            "pattern" : "^[A-Za-z0-9][A-Za-z0-9_-]{1,19}$"
+          },
+          "name" : {
+            "type" : "string",
+            "maxLength" : 150,
+            "minLength" : 0
+          },
+          "clientId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "startDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "endDate" : {
+            "type" : "string",
+            "format" : "date",
+            "description" : "Empty for open-ended projects"
+          },
+          "rates" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ProjectRateRequest"
+            },
+            "maxItems" : 8,
+            "minItems" : 0
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "Version read from the server. Required when updating (optimistic locking)."
+          }
+        },
+        "required" : [ "clientId", "code", "name", "rates", "startDate" ]
+      },
+      "ProjectRateResponse" : {
+        "type" : "object",
+        "properties" : {
+          "jobRole" : {
+            "$ref" : "#/components/schemas/JobRole"
+          },
+          "hourlyRate" : {
+            "type" : "number"
+          }
+        },
+        "required" : [ "hourlyRate", "jobRole" ]
+      },
+      "ProjectResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "clientId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "clientName" : {
+            "type" : "string"
+          },
+          "startDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "endDate" : {
+            "type" : [ "string", "null" ],
+            "format" : "date"
+          },
+          "rates" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ProjectRateResponse"
+            }
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "clientId", "clientName", "code", "endDate", "id", "name", "rates", "startDate", "version" ]
+      },
+      "EmployeeRequest" : {
+        "type" : "object",
+        "properties" : {
+          "firstName" : {
+            "type" : "string",
+            "maxLength" : 80,
+            "minLength" : 0
+          },
+          "lastName" : {
+            "type" : "string",
+            "maxLength" : 80,
+            "minLength" : 0
+          },
+          "nationalId" : {
+            "type" : "string",
+            "description" : "Spanish DNI or NIE",
+            "example" : "12345678Z",
+            "maxLength" : 12,
+            "minLength" : 0
+          },
+          "email" : {
+            "type" : "string",
+            "format" : "email",
+            "maxLength" : 254,
+            "minLength" : 0
+          },
+          "jobRole" : {
+            "$ref" : "#/components/schemas/JobRole"
+          },
+          "departmentId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "hourlyCost" : {
+            "type" : "number",
+            "description" : "Cost of one hour of work for the company, in euros",
+            "example" : 35.5,
+            "maximum" : 9999.99,
+            "minimum" : 0
+          },
+          "hireDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "Version read from the server. Required when updating (optimistic locking)."
+          }
+        },
+        "required" : [ "departmentId", "email", "firstName", "hireDate", "hourlyCost", "jobRole", "lastName", "nationalId" ]
+      },
+      "EmployeeResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "firstName" : {
+            "type" : "string"
+          },
+          "lastName" : {
+            "type" : "string"
+          },
+          "fullName" : {
+            "type" : "string"
+          },
+          "nationalId" : {
+            "type" : "string"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "jobRole" : {
+            "$ref" : "#/components/schemas/JobRole"
+          },
+          "departmentId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "departmentName" : {
+            "type" : "string"
+          },
+          "hourlyCost" : {
+            "type" : "number"
+          },
+          "hireDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "active" : {
+            "type" : "boolean"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "active", "departmentId", "departmentName", "email", "firstName", "fullName", "hireDate", "hourlyCost", "id", "jobRole", "lastName", "nationalId", "version" ]
+      },
+      "ClientRequest" : {
+        "type" : "object",
+        "properties" : {
+          "name" : {
+            "type" : "string",
+            "example" : "Banco Atlántico S.A.",
+            "maxLength" : 150,
+            "minLength" : 0
+          },
+          "taxId" : {
+            "type" : "string",
+            "description" : "Spanish company tax id (CIF)",
+            "example" : "A58102344",
+            "maxLength" : 12,
+            "minLength" : 0
+          },
+          "sectorId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "Version read from the server. Required when updating (optimistic locking)."
+          }
+        },
+        "required" : [ "name", "sectorId", "taxId" ]
+      },
+      "ClientResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "taxId" : {
+            "type" : "string"
+          },
+          "sectorId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "sectorName" : {
+            "type" : "string"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "id", "name", "sectorId", "sectorName", "taxId", "version" ]
+      },
+      "ChangePasswordRequest" : {
+        "type" : "object",
+        "properties" : {
+          "currentPassword" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "newPassword" : {
+            "type" : "string",
+            "maxLength" : 100,
+            "minLength" : 8
+          }
+        },
+        "required" : [ "currentPassword", "newPassword" ]
+      },
+      "RejectRequest" : {
+        "type" : "object",
+        "properties" : {
+          "reason" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "reason", "version" ]
+      },
+      "VersionRequest" : {
+        "type" : "object",
+        "properties" : {
+          "version" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "version" ]
+      },
+      "AssignmentRequest" : {
+        "type" : "object",
+        "properties" : {
+          "employeeId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "startDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "endDate" : {
+            "type" : "string",
+            "format" : "date",
+            "description" : "Empty: until further notice"
+          }
+        },
+        "required" : [ "employeeId", "startDate" ]
+      },
+      "AssignmentResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "projectId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "projectCode" : {
+            "type" : "string"
+          },
+          "projectName" : {
+            "type" : "string"
+          },
+          "employeeId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "employeeName" : {
+            "type" : "string"
+          },
+          "employeeJobRole" : {
+            "$ref" : "#/components/schemas/JobRole"
+          },
+          "startDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "endDate" : {
+            "type" : [ "string", "null" ],
+            "format" : "date"
+          }
+        },
+        "required" : [ "employeeId", "employeeJobRole", "employeeName", "endDate", "id", "projectCode", "projectId", "projectName", "startDate" ]
+      },
+      "LoginRequest" : {
+        "type" : "object",
+        "properties" : {
+          "email" : {
+            "type" : "string",
+            "format" : "email",
+            "minLength" : 1
+          },
+          "password" : {
+            "type" : "string",
+            "minLength" : 1
+          }
+        },
+        "required" : [ "email", "password" ]
+      },
+      "LoginResponse" : {
+        "type" : "object",
+        "properties" : {
+          "accessToken" : {
+            "type" : "string"
+          },
+          "expiresAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "user" : {
+            "$ref" : "#/components/schemas/UserResponse"
+          }
+        },
+        "required" : [ "accessToken", "expiresAt", "user" ]
+      },
+      "SecurityRole" : {
+        "type" : "string",
+        "enum" : [ "ADMIN", "MANAGER", "EMPLOYEE" ]
+      },
+      "UserResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "displayName" : {
+            "type" : "string"
+          },
+          "role" : {
+            "$ref" : "#/components/schemas/SecurityRole"
+          }
+        },
+        "required" : [ "displayName", "email", "id", "role" ]
+      },
+      "PageResponseTimesheetSummaryResponse" : {
+        "type" : "object",
+        "properties" : {
+          "content" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TimesheetSummaryResponse"
+            }
+          },
+          "page" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "totalElements" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "totalPages" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "content", "page", "size", "totalElements", "totalPages" ]
+      },
+      "TimesheetSummaryResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "employeeId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "employeeName" : {
+            "type" : "string"
+          },
+          "weekStart" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "status" : {
+            "$ref" : "#/components/schemas/TimesheetStatus"
+          },
+          "totalHours" : {
+            "type" : "number"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "employeeId", "employeeName", "id", "status", "totalHours", "version", "weekStart" ]
+      },
+      "ProfitabilityRowResponse" : {
+        "type" : "object",
+        "properties" : {
+          "projectId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "clientName" : {
+            "type" : "string"
+          },
+          "hours" : {
+            "type" : "number"
+          },
+          "billable" : {
+            "type" : "number"
+          },
+          "invoiced" : {
+            "type" : "number"
+          },
+          "cost" : {
+            "type" : "number"
+          },
+          "profit" : {
+            "type" : "number"
+          },
+          "margin" : {
+            "type" : [ "number", "null" ],
+            "description" : "Profit / billable (0.25 = 25 %); null when nothing is billable"
+          }
+        },
+        "required" : [ "billable", "clientName", "code", "cost", "hours", "invoiced", "margin", "name", "profit", "projectId" ]
+      },
+      "HoursGrouping" : {
+        "type" : "string",
+        "enum" : [ "PROJECT", "CLIENT", "DEPARTMENT" ]
+      },
+      "HoursRowResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "projectHours" : {
+            "type" : "number"
+          },
+          "activityHours" : {
+            "type" : "number"
+          },
+          "vacationHours" : {
+            "type" : "number"
+          },
+          "totalHours" : {
+            "type" : "number"
+          }
+        },
+        "required" : [ "activityHours", "code", "id", "name", "projectHours", "totalHours", "vacationHours" ]
+      },
+      "SortDirection" : {
+        "type" : "string",
+        "enum" : [ "ASC", "DESC" ]
+      },
+      "PageResponseProjectResponse" : {
+        "type" : "object",
+        "properties" : {
+          "content" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ProjectResponse"
+            }
+          },
+          "page" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "totalElements" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "totalPages" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "content", "page", "size", "totalElements", "totalPages" ]
+      },
+      "PageResponseEmployeeResponse" : {
+        "type" : "object",
+        "properties" : {
+          "content" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/EmployeeResponse"
+            }
+          },
+          "page" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "totalElements" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "totalPages" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "content", "page", "size", "totalElements", "totalPages" ]
+      },
+      "EmailAvailabilityResponse" : {
+        "type" : "object",
+        "properties" : {
+          "available" : {
+            "type" : "boolean"
+          }
+        },
+        "required" : [ "available" ]
+      },
+      "TeamDashboardResponse" : {
+        "type" : "object",
+        "properties" : {
+          "activeEmployees" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "openProjects" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pendingApproval" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pendingInvoicing" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "weeks" : {
+            "type" : "array",
+            "description" : "Approved and invoiced hours of the last 12 weeks",
+            "items" : {
+              "$ref" : "#/components/schemas/WeekHoursResponse"
+            }
+          }
+        },
+        "required" : [ "activeEmployees", "openProjects", "pendingApproval", "pendingInvoicing", "weeks" ]
+      },
+      "WeekHoursResponse" : {
+        "type" : "object",
+        "properties" : {
+          "weekStart" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "projectHours" : {
+            "type" : "number"
+          },
+          "activityHours" : {
+            "type" : "number"
+          },
+          "vacationHours" : {
+            "type" : "number"
+          }
+        },
+        "required" : [ "activityHours", "projectHours", "vacationHours", "weekStart" ]
+      },
+      "MyDashboardResponse" : {
+        "type" : "object",
+        "properties" : {
+          "draftWeeks" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "rejectedWeeks" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "submittedWeeks" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "weeks" : {
+            "type" : "array",
+            "description" : "Own hours of the last 12 weeks, in any status",
+            "items" : {
+              "$ref" : "#/components/schemas/WeekHoursResponse"
+            }
+          }
+        },
+        "required" : [ "draftWeeks", "rejectedWeeks", "submittedWeeks", "weeks" ]
+      }
+    },
+    "securitySchemes" : {
+      "bearerAuth" : {
+        "type" : "http",
+        "scheme" : "bearer",
+        "bearerFormat" : "JWT"
+      }
+    }
+  }
 }

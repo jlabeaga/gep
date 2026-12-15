@@ -1,0 +1,43 @@
+:host {
+  display: block;
+}
+
+.chart {
+  margin: 0;
+
+  &__caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font: var(--mat-sys-title-small);
+    color: var(--mat-sys-on-surface);
+  }
+
+  &__plot {
+    position: relative; // Chart.js sizes the canvas to this box
+  }
+
+  &__table {
+    max-height: 320px;
+    overflow: auto;
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th,
+    td {
+      padding: 6px 8px;
+      text-align: end;
+      border-bottom: 1px solid var(--mat-sys-outline-variant);
+    }
+
+    th[scope='row'] {
+      text-align: start;
+      font-weight: 400;
+    }
+  }
+}

@@ -1,0 +1,67 @@
+.summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+
+  &__employee {
+    font: var(--mat-sys-title-large);
+  }
+}
+
+.rejection {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--mat-sys-error);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.grid {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 8px;
+    text-align: end;
+    border-bottom: 1px solid var(--mat-sys-outline-variant);
+    font-variant-numeric: tabular-nums;
+  }
+
+  thead th {
+    font: var(--mat-sys-label-medium);
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  &__label {
+    text-align: start !important;
+  }
+
+  .weekend {
+    background: var(--mat-sys-surface-container-low);
+  }
+}
+
+.strong {
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.snapshot-note {
+  font: var(--mat-sys-body-small);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}

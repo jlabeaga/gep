@@ -1,0 +1,123 @@
+<header class="page-header">
+  <h1>
+    <ng-container i18n="@@assignments.title">Assignments</ng-container>
+    @if (project.hasValue()) {
+      · {{ project.value().code }}
+    }
+  </h1>
+  <a mat-button routerLink="/projects">
+    <mat-icon>arrow_back</mat-icon>
+    <ng-container i18n="@@projects.title">Projects</ng-container>
+  </a>
+</header>
+
+@if (project.hasValue()) {
+  <p class="project-summary">
+    {{ project.value().name }} · {{ project.value().clientName }} ·
+    {{ project.value().startDate | date }} –
+    @if (project.value().endDate; as endDate) {
+      {{ endDate | date }}
+    } @else {
+      <ng-container i18n="@@projects.openEnded">Open-ended</ng-container>
+    }
+  </p>
+}
+
+<mat-card appearance="outlined" class="assign-card">
+  <mat-card-content>
+    <form
+      class="assign-form"
+      [formGroup]="form"
+      #formDirective="ngForm"
+      (ngSubmit)="assign(formDirective)"
+      novalidate
+    >
+      <gep-entity-autocomplete
+        class="assign-form__employee"
+        formControlName="employeeId"
+        [lookup]="employeeLookup"
+        i18n-label="@@assignments.employee"
+        label="Employee"
+      />
+
+      <mat-form-field>
+        <mat-label i18n="@@projects.startDate">Start</mat-label>
+        <input matInput [matDatepicker]="startPicker" formControlName="startDate" />
+        <mat-datepicker-toggle matIconSuffix [for]="startPicker" />
+        <mat-datepicker #startPicker />
+        @if (form.controls.startDate.hasError('required')) {
+          <mat-error i18n="@@validation.required">This field is required</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label i18n="@@projects.endDate">End</mat-label>
+        <input matInput [matDatepicker]="endPicker" formControlName="endDate" />
+        <mat-datepicker-toggle matIconSuffix [for]="endPicker" />
+        <mat-datepicker #endPicker />
+      </mat-form-field>
+
+      <button mat-flat-button type="submit">
+        <mat-icon>person_add</mat-icon>
+        <ng-container i18n="@@assignments.assign">Assign</ng-container>
+      </button>
+    </form>
+    @if (form.hasError('dateRange')) {
+      <p class="form-error" role="alert" i18n="@@projects.dateRange">
+        The end date can't be before the start date.
+      </p>
+    }
+  </mat-card-content>
+</mat-card>
+
+<table mat-table [dataSource]="assignments.value()" class="mat-elevation-z1">
+  <ng-container matColumnDef="employee">
+    <th mat-header-cell *matHeaderCellDef i18n="@@assignments.employee">Employee</th>
+    <td mat-cell *matCellDef="let assignment">{{ assignment.employeeName }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="jobRole">
+    <th mat-header-cell *matHeaderCellDef i18n="@@employees.jobRole">Job role</th>
+    <td mat-cell *matCellDef="let assignment">{{ jobRoleLabel(assignment.employeeJobRole) }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="startDate">
+    <th mat-header-cell *matHeaderCellDef i18n="@@projects.startDate">Start</th>
+    <td mat-cell *matCellDef="let assignment">{{ assignment.startDate | date }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="endDate">
+    <th mat-header-cell *matHeaderCellDef i18n="@@projects.endDate">End</th>
+    <td mat-cell *matCellDef="let assignment">
+      @if (assignment.endDate) {
+        {{ assignment.endDate | date }}
+      } @else {
+        –
+      }
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef></th>
+    <td mat-cell *matCellDef="let assignment" class="actions">
+      <button
+        mat-icon-button
+        (click)="unassign(assignment)"
+        i18n-matTooltip="@@common.delete"
+        matTooltip="Delete"
+        i18n-aria-label="@@common.delete"
+        aria-label="Delete"
+      >
+        <mat-icon>delete</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="columns"></tr>
+  <tr mat-row *matRowDef="let row; columns: columns"></tr>
+  <tr class="mat-row" *matNoDataRow>
+    <td class="mat-cell no-data" [attr.colspan]="columns.length" i18n="@@assignments.none">
+      Nobody is assigned to this project yet.
+    </td>
+  </tr>
+</table>

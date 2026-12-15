@@ -1,0 +1,110 @@
+<header class="page-header">
+  <h1 i18n="@@projects.title">Projects</h1>
+  <a mat-flat-button routerLink="new" *gepHasRole="'ADMIN'" data-testid="add">
+    <mat-icon>add</mat-icon>
+    <ng-container i18n="@@projects.new">New project</ng-container>
+  </a>
+</header>
+
+<div class="filters">
+  <mat-form-field class="filters__search" subscriptSizing="dynamic">
+    <mat-label i18n="@@projects.search">Search by code or name</mat-label>
+    <mat-icon matPrefix>search</mat-icon>
+    <input matInput [value]="search()" (input)="search.set($any($event.target).value)" />
+  </mat-form-field>
+
+  <mat-form-field subscriptSizing="dynamic">
+    <mat-label i18n="@@projects.client">Client</mat-label>
+    <mat-select [value]="clientId()" (valueChange)="clientId.set($event)">
+      <mat-option [value]="null" i18n="@@common.all">All</mat-option>
+      @for (client of clients.value(); track client.id) {
+        <mat-option [value]="client.id">{{ client.name }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-slide-toggle
+    [checked]="onlyOpen()"
+    (change)="onlyOpen.set($event.checked)"
+    i18n="@@projects.onlyOpen"
+  >
+    Only open today
+  </mat-slide-toggle>
+</div>
+
+@if (projects.isLoading()) {
+  <mat-progress-bar mode="indeterminate" />
+}
+
+<table mat-table [dataSource]="rows()" class="mat-elevation-z1">
+  <ng-container matColumnDef="code">
+    <th mat-header-cell *matHeaderCellDef i18n="@@projects.code">Code</th>
+    <td mat-cell *matCellDef="let project">{{ project.code }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="name">
+    <th mat-header-cell *matHeaderCellDef i18n="@@projects.name">Name</th>
+    <td mat-cell *matCellDef="let project">{{ project.name }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="client">
+    <th mat-header-cell *matHeaderCellDef i18n="@@projects.client">Client</th>
+    <td mat-cell *matCellDef="let project">{{ project.clientName }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="startDate">
+    <th mat-header-cell *matHeaderCellDef i18n="@@projects.startDate">Start</th>
+    <td mat-cell *matCellDef="let project">{{ project.startDate | date }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="endDate">
+    <th mat-header-cell *matHeaderCellDef i18n="@@projects.endDate">End</th>
+    <td mat-cell *matCellDef="let project">
+      @if (project.endDate) {
+        {{ project.endDate | date }}
+      } @else {
+        <span class="muted" i18n="@@projects.openEnded">Open-ended</span>
+      }
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="rates">
+    <th mat-header-cell *matHeaderCellDef class="number" i18n="@@projects.rates">Rates</th>
+    <td mat-cell *matCellDef="let project" class="number">{{ project.rates.length }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef></th>
+    <td mat-cell *matCellDef="let project" class="actions">
+      <a
+        mat-icon-button
+        [routerLink]="[project.id, 'assignments']"
+        i18n-matTooltip="@@projects.assignments"
+        matTooltip="Assignments"
+        i18n-aria-label="@@projects.assignments"
+        aria-label="Assignments"
+      >
+        <mat-icon>group</mat-icon>
+      </a>
+      <a
+        *gepHasRole="'ADMIN'"
+        mat-icon-button
+        [routerLink]="[project.id]"
+        i18n-matTooltip="@@common.edit"
+        matTooltip="Edit"
+        i18n-aria-label="@@common.edit"
+        aria-label="Edit"
+      >
+        <mat-icon>edit</mat-icon>
+      </a>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="columns"></tr>
+  <tr mat-row *matRowDef="let row; columns: columns"></tr>
+  <tr class="mat-row" *matNoDataRow>
+    <td class="mat-cell no-data" [attr.colspan]="columns.length" i18n="@@projects.noMatches">
+      No project matches the search.
+    </td>
+  </tr>
+</table>

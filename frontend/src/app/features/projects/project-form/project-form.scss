@@ -1,0 +1,22 @@
+.rates {
+  margin-top: 16px;
+}
+
+.rate-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(140px, 200px) auto;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.rate-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.muted {
+  color: var(--mat-sys-on-surface-variant);
+}

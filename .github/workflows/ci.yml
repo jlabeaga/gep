@@ -65,12 +65,18 @@ jobs:
   e2e:
     name: End-to-end tests (Playwright)
     runs-on: ubuntu-latest
-    needs: [frontend]
+    needs: [backend, frontend]
     defaults:
       run:
         working-directory: frontend
     steps:
       - uses: actions/checkout@v7
+      # Playwright starts the backend (which starts PostgreSQL with Docker Compose) and ng serve
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
@@ -85,3 +91,30 @@ jobs:
         with:
           name: playwright-report
           path: frontend/playwright-report
+
+  docker:
+    name: Docker images (build, start the stack, smoke e2e)
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v7
+      # Builds both images and waits until every service is running (and healthy when it has a check)
+      - run: docker compose --profile app up -d --build --wait
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      # A subset against nginx + the production build: the full suite already ran in the e2e job.
+      # The language switch can only be tested here (one build per language).
+      - run: npx playwright test e2e/smoke.spec.ts e2e/auth.spec.ts e2e/layout.spec.ts
+        working-directory: frontend
+        env:
+          E2E_BASE_URL: http://localhost:8081/en/
+      - name: Container logs
+        if: failure()
+        run: docker compose --profile app logs

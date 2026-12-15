@@ -1,12 +1,16 @@
 package com.example.gep.infrastructure.rest.error;
 
+import com.example.gep.application.auth.AuthenticationFailedException;
 import com.example.gep.domain.shared.BusinessRuleException;
+import com.example.gep.domain.shared.ConcurrentModificationException;
 import com.example.gep.domain.shared.DomainException;
 import com.example.gep.domain.shared.DuplicateResourceException;
+import com.example.gep.domain.shared.ResourceInUseException;
 import com.example.gep.domain.shared.ResourceNotFoundException;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -38,6 +42,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     public record FieldViolation(String field, String code, String message) {
     }
 
+    @ExceptionHandler(AuthenticationFailedException.class)
+    ProblemDetail handleAuthenticationFailed(AuthenticationFailedException ex) {
+        return problem(HttpStatus.UNAUTHORIZED, ex);
+    }
+
     @ExceptionHandler(ResourceNotFoundException.class)
     ProblemDetail handleNotFound(ResourceNotFoundException ex) {
         return problem(HttpStatus.NOT_FOUND, ex);
@@ -45,6 +54,16 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler(DuplicateResourceException.class)
     ProblemDetail handleDuplicate(DuplicateResourceException ex) {
+        return problem(HttpStatus.CONFLICT, ex);
+    }
+
+    @ExceptionHandler(ConcurrentModificationException.class)
+    ProblemDetail handleConcurrentModification(ConcurrentModificationException ex) {
+        return problem(HttpStatus.CONFLICT, ex);
+    }
+
+    @ExceptionHandler(ResourceInUseException.class)
+    ProblemDetail handleInUse(ResourceInUseException ex) {
         return problem(HttpStatus.CONFLICT, ex);
     }
 
@@ -72,7 +91,20 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     ProblemDetail handleOptimisticLock(OptimisticLockingFailureException ex) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,
                 "The resource was modified by another user. Reload it and try again.");
-        problem.setProperty(CODE, "CONCURRENT_MODIFICATION");
+        problem.setProperty(CODE, ConcurrentModificationException.CODE);
+        return problem;
+    }
+
+    /**
+     * Constraint violated in the database that the use case didn't check first, e.g. two users
+     * creating the same code at the same time: the unique index is the last line of defence.
+     */
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    ProblemDetail handleDataIntegrity(DataIntegrityViolationException ex) {
+        log.warn("Data integrity violation: {}", ex.getMostSpecificCause().getMessage());
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,
+                "The operation conflicts with existing data");
+        problem.setProperty(CODE, "DATA_CONFLICT");
         return problem;
     }
 

@@ -1,0 +1,32 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+
+  &__search {
+    flex: 1 1 280px;
+  }
+}
+
+table {
+  width: 100%;
+}
+
+.number {
+  text-align: end;
+}
+
+.actions {
+  text-align: end;
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.no-data {
+  padding: 16px;
+}
