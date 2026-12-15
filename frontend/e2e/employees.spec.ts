@@ -38,6 +38,7 @@ test.describe('Employees', () => {
 
   test('the form checks the email asynchronously and protects unsaved changes', async ({
     page,
+    baseURL,
   }) => {
     await login(page, USERS.admin);
     await page.goto('./employees/new');
@@ -58,6 +59,7 @@ test.describe('Employees', () => {
 
     await menuLink(page, 'Home').click();
     await dialog.getByRole('button', { name: 'Discard' }).click();
-    await expect(page).toHaveURL(/:\d+\/$/);
+    // Home is the base URL: / with ng serve, /en/ with the production build
+    await expect(page).toHaveURL(baseURL!);
   });
 });

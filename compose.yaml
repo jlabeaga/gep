@@ -1,6 +1,6 @@
 # Local infrastructure.
-#   docker compose up -d            -> only PostgreSQL (what the backend needs while developing)
-#   docker compose --profile app up -> PostgreSQL + backend + frontend (whole application, phase 7)
+#   docker compose up -d                      -> only PostgreSQL (what the backend needs while developing)
+#   docker compose --profile app up -d --build -> PostgreSQL + backend + frontend: http://localhost:8081
 #
 # The backend uses spring-boot-docker-compose, so running it from the IDE starts PostgreSQL automatically.
 services:
@@ -20,6 +20,44 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+
+  backend:
+    profiles: [app]
+    build: backend
+    image: gep-backend
+    environment:
+      GEP_DB_URL: jdbc:postgresql://postgres:5432/gep
+      GEP_DB_USER: gep
+      GEP_DB_PASSWORD: gep
+      # A demo default so the stack starts with one command. Set your own outside your machine.
+      GEP_JWT_SECRET: ${GEP_JWT_SECRET:-compose-demo-secret-change-me-0123456789}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # Not published: the browser reaches the API through nginx (frontend container)
+    expose:
+      - "8080"
+    healthcheck:
+      # The JRE image has no curl or wget: bash opens the TCP connection itself (/dev/tcp)
+      test:
+        - CMD
+        - bash
+        - -c
+        - exec 3<>/dev/tcp/localhost/8080 && printf 'GET /actuator/health HTTP/1.0\r\n\r\n' >&3 && grep -q UP <&3
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+
+  frontend:
+    profiles: [app]
+    build: frontend
+    image: gep-frontend
+    ports:
+      - "8081:80"
+    depends_on:
+      backend:
+        condition: service_healthy
 
 volumes:
   gep-postgres-data:

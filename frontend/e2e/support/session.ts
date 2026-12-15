@@ -30,9 +30,12 @@ export async function switchUser(page: Page, email: string): Promise<void> {
   await login(page, email);
 }
 
-/** A link of the side menu: the pages also have links with similar names (Clients, Projects...). */
+/**
+ * A link of the side menu: the pages also have links with similar names (Clients, Projects...).
+ * The name is a prefix because some entries end with a counter ("My timesheet 2 pending").
+ */
 export function menuLink(page: Page, name: string): Locator {
   return page
     .getByRole('navigation', { name: 'Main menu' })
-    .getByRole('link', { name, exact: true });
+    .getByRole('link', { name: new RegExp(`^${name}( |$)`) });
 }

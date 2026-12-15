@@ -33,6 +33,7 @@
     "nav.projects": "Proyectos",
     "nav.clients": "Clientes",
     "shell.mainMenu": "Menú principal",
+    "nav.badge": "{$INTERPOLATION} pendientes",
     "shell.toggleMenu": "Mostrar u ocultar menú",
     "shell.title": "GEP · Empleados y Proyectos",
     "shell.language": "Idioma",

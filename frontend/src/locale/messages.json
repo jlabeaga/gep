@@ -33,6 +33,7 @@
     "nav.projects": "Projects",
     "nav.clients": "Clients",
     "shell.mainMenu": "Main menu",
+    "nav.badge": "{$INTERPOLATION} pending",
     "shell.toggleMenu": "Toggle menu",
     "shell.title": "GEP · Employees & Projects",
     "shell.language": "Language",
