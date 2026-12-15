@@ -42,8 +42,12 @@ test.describe('Timesheets', () => {
       .getByRole('row', { name: new RegExp(`${week.label}.*Marta López`) })
       .getByRole('link')
       .click();
+    // The pending approvals badge of the menu goes down without reloading the page
+    const badge = page.getByTestId('badge-pendingApproval');
+    const pending = Number(await badge.textContent());
     await page.getByRole('button', { name: 'Approve' }).click();
     await expect(page.getByTestId('billable')).toHaveText('€937.75'); // 15.5 h × €60.50
+    await expect(badge).toHaveText(String(pending - 1));
     await page.getByRole('button', { name: 'Reject' }).click();
     await page.getByLabel('Reason for the employee').fill('Tuesday was a training day');
     await page.getByRole('dialog').getByRole('button', { name: 'Reject' }).click();

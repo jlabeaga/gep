@@ -81,3 +81,31 @@ missing while the user types.
   `runGuardsAndResolvers: 'paramsOrQueryParamsChange'` so unsaved hours are not lost silently.
 - **Save then submit**: `persist()` saves pending changes (or reuses the stored week) and
   `switchMap` submits with the version the save returned.
+
+## Dashboard state with signals
+
+`core/dashboard/dashboard.store.ts` keeps the dashboard counters in `signal`s, with `computed`
+values for the numbers the menu shows (weeks to submit, timesheets pending approval):
+
+- An `effect` on `auth.isAuthenticated()` loads the counters after login and clears them after
+  logout, so no component has to remember to do it.
+- Pages that change a timesheet call `dashboard.refresh()`. The menu badges and the home page
+  read the same signals, so they update without reloading the page.
+- In tests the store is replaced by an object of plain signals: components only read them.
+
+## Charts and reports
+
+- `shared/chart/bar-chart` wraps Chart.js in a component with signal inputs. `afterRenderEffect`
+  (re)creates the chart once the `<canvas>` is in the DOM, and `DestroyRef` destroys it.
+- Colours follow the theme: the config is `computed` from `ThemeService.darkMode()`, and the
+  Material tokens are resolved to plain `rgb()` values before they reach the canvas.
+- Each kind of hours keeps its colour in every chart (projects, activities, vacation), and every
+  chart can be switched to a table: the numbers never depend on colour alone.
+- jsdom has no canvas: specs swap the chart for `BarChartStub` with
+  `TestBed.overrideComponent(..., { remove: { imports: [BarChart] }, add: { imports: [BarChartStub] } })`.
+- `features/reports` keeps the period in the page and passes it to each tab as inputs. A
+  `computed` with a custom `equal` avoids reloading the reports when the dates don't change.
+- `shared/csv.ts` builds RFC 4180 CSV (with a BOM so Excel reads accents) and downloads it from a
+  `Blob`.
+- On the backend the reports skip JPA: `JdbcReportQueries` runs SQL aggregates with `JdbcClient`
+  and maps the rows to records (read side vs. write side).

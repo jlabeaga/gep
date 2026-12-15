@@ -5,7 +5,7 @@
     [mode]="isHandset() ? 'over' : 'side'"
     [opened]="!isHandset()"
   >
-    <mat-nav-list>
+    <mat-nav-list i18n-aria-label="@@shell.mainMenu" aria-label="Main menu">
       @for (item of navItems(); track item.path) {
         <a
           mat-list-item
@@ -18,6 +18,12 @@
         >
           <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
           <span matListItemTitle>{{ item.label }}</span>
+          @if (badge(item); as count) {
+            <!-- The inner span keeps its own colours: the list styles colour the meta slot -->
+            <span matListItemMeta>
+              <span class="nav-badge" [attr.data-testid]="'badge-' + item.badge">{{ count }}</span>
+            </span>
+          }
         </a>
       }
     </mat-nav-list>

@@ -1,0 +1,72 @@
+<div class="toolbar">
+  <mat-button-toggle-group
+    [value]="groupBy()"
+    (change)="groupBy.set($event.value)"
+    i18n-aria-label="@@reports.groupBy"
+    aria-label="Group by"
+  >
+    @for (grouping of groupings; track grouping) {
+      <mat-button-toggle [value]="grouping">{{ groupingLabels[grouping] }}</mat-button-toggle>
+    }
+  </mat-button-toggle-group>
+  <button mat-stroked-button (click)="exportCsv()" [disabled]="!report.value().length">
+    <mat-icon>download</mat-icon>
+    <ng-container i18n="@@reports.csv">Export CSV</ng-container>
+  </button>
+</div>
+
+@if (report.isLoading()) {
+  <mat-progress-bar mode="indeterminate" />
+}
+
+@if (report.value().length) {
+  <gep-bar-chart
+    i18n-caption="@@reports.hoursChart"
+    caption="Approved hours"
+    [labels]="chart().labels"
+    [series]="chart().series"
+    [horizontal]="true"
+    [stacked]="byKind()"
+    [height]="chart().height"
+  />
+
+  <table class="report-table" data-testid="hours-table">
+    <thead>
+      <tr>
+        <th scope="col">{{ groupingLabels[groupBy()] }}</th>
+        @if (byKind()) {
+          <th scope="col" class="number" i18n="@@hours.project">Projects</th>
+          <th scope="col" class="number" i18n="@@hours.activity">Activities</th>
+          <th scope="col" class="number" i18n="@@hours.vacation">Vacation</th>
+        }
+        <th scope="col" class="number" i18n="@@reports.hours">Hours</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of report.value(); track row.id) {
+        <tr>
+          <th scope="row">
+            {{ row.name }} <span class="muted">{{ row.code }}</span>
+          </th>
+          @if (byKind()) {
+            <td class="number">{{ row.projectHours | number: '1.0-1' }}</td>
+            <td class="number">{{ row.activityHours | number: '1.0-1' }}</td>
+            <td class="number">{{ row.vacationHours | number: '1.0-1' }}</td>
+          }
+          <td class="number">{{ row.totalHours | number: '1.0-1' }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row" i18n="@@timesheets.total">Total</th>
+        @if (byKind()) {
+          <td colspan="3"></td>
+        }
+        <td class="number" data-testid="hours-total">{{ total() | number: '1.0-1' }}</td>
+      </tr>
+    </tfoot>
+  </table>
+} @else if (!report.isLoading()) {
+  <p class="muted empty" i18n="@@reports.noData">There are no approved hours in this period.</p>
+}

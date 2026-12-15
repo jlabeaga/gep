@@ -10,6 +10,7 @@ import {
 } from '../../../core/api';
 import { provideHttpTesting } from '../../../../testing/http-testing';
 import { provideNoAnimations } from '../../../../testing/material-testing';
+import { DashboardStore } from '../../../core/dashboard/dashboard.store';
 import { MyTimesheet } from './my-timesheet';
 
 const WEEK: TimesheetResponse = {
@@ -68,13 +69,19 @@ const ASSIGNMENTS: AssignmentResponse[] = [
 ];
 
 describe('MyTimesheet', () => {
+  const dashboard = { refresh: vi.fn() };
   let fixture: ComponentFixture<MyTimesheet>;
   let element: HTMLElement;
   let http: HttpTestingController;
 
   async function start(week: TimesheetResponse = WEEK): Promise<void> {
     TestBed.configureTestingModule({
-      providers: [provideHttpTesting(), provideRouter([]), provideNoAnimations()],
+      providers: [
+        provideHttpTesting(),
+        provideRouter([]),
+        provideNoAnimations(),
+        { provide: DashboardStore, useValue: dashboard },
+      ],
     });
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(MyTimesheet);
@@ -185,6 +192,7 @@ describe('MyTimesheet', () => {
     await fixture.whenStable();
 
     expect(cells(0)[0].disabled).toBe(true);
+    expect(dashboard.refresh).toHaveBeenCalled(); // the menu badges and the home counters update
     expect(element.textContent).not.toContain('Save');
   });
 

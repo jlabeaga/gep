@@ -1,0 +1,79 @@
+<div class="toolbar">
+  <span class="muted" i18n="@@reports.profitabilityHint"
+    >Amounts use the rates and costs frozen when each week was approved.</span
+  >
+  <button mat-stroked-button (click)="exportCsv()" [disabled]="!report.value().length">
+    <mat-icon>download</mat-icon>
+    <ng-container i18n="@@reports.csv">Export CSV</ng-container>
+  </button>
+</div>
+
+@if (report.isLoading()) {
+  <mat-progress-bar mode="indeterminate" />
+}
+
+@if (report.value().length) {
+  <gep-bar-chart
+    i18n-caption="@@reports.profitabilityChart"
+    caption="Billable and cost per project"
+    [labels]="chart().labels"
+    [series]="chart().series"
+    [horizontal]="true"
+    valueFormat="currency"
+    [height]="chart().height"
+  />
+
+  <div class="table-scroll">
+    <table class="report-table" data-testid="profitability-table">
+      <thead>
+        <tr>
+          <th scope="col" i18n="@@reports.project">Project</th>
+          <th scope="col" i18n="@@projects.client">Client</th>
+          <th scope="col" class="number" i18n="@@reports.hours">Hours</th>
+          <th scope="col" class="number" i18n="@@timesheets.billable">Billable</th>
+          <th scope="col" class="number" i18n="@@reports.invoiced">Invoiced</th>
+          <th scope="col" class="number" i18n="@@timesheets.cost">Cost</th>
+          <th scope="col" class="number" i18n="@@reports.profit">Profit</th>
+          <th scope="col" class="number" i18n="@@reports.margin">Margin</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of report.value(); track row.projectId) {
+          <tr>
+            <th scope="row">
+              {{ row.code }} <span class="muted">{{ row.name }}</span>
+            </th>
+            <td>{{ row.clientName }}</td>
+            <td class="number">{{ row.hours | number: '1.0-1' }}</td>
+            <td class="number">{{ row.billable | currency: 'EUR' }}</td>
+            <td class="number">{{ row.invoiced | currency: 'EUR' }}</td>
+            <td class="number">{{ row.cost | currency: 'EUR' }}</td>
+            <td class="number" [class.negative]="row.profit < 0">
+              {{ row.profit | currency: 'EUR' }}
+            </td>
+            <td class="number" [class.negative]="row.profit < 0">
+              {{ row.margin | percent: '1.0-1' }}
+            </td>
+          </tr>
+        }
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row" colspan="2" i18n="@@timesheets.total">Total</th>
+          <td class="number">{{ totals().hours | number: '1.0-1' }}</td>
+          <td class="number" data-testid="billable-total">
+            {{ totals().billable | currency: 'EUR' }}
+          </td>
+          <td class="number">{{ totals().invoiced | currency: 'EUR' }}</td>
+          <td class="number">{{ totals().cost | currency: 'EUR' }}</td>
+          <td class="number">{{ totals().profit | currency: 'EUR' }}</td>
+          <td class="number" data-testid="margin-total">
+            {{ totals().margin | percent: '1.0-1' }}
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+} @else if (!report.isLoading()) {
+  <p class="muted empty" i18n="@@reports.noData">There are no approved hours in this period.</p>
+}

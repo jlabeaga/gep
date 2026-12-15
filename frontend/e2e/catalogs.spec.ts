@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { USERS, login } from './support/session';
+import { USERS, login, menuLink } from './support/session';
 
 /**
  * The e2e tests run against the real backend and database, so each test removes what it creates.
@@ -11,7 +11,7 @@ test.describe('Catalogs and clients', () => {
   test('only administrators see the administration menu', async ({ page }) => {
     await login(page, USERS.manager);
 
-    await expect(page.getByRole('link', { name: 'Departments' })).toHaveCount(0);
+    await expect(menuLink(page, 'Departments')).toHaveCount(0);
 
     // A direct URL doesn't help either: the route doesn't match, so the router goes home
     await page.goto('./catalogs/departments');
@@ -21,7 +21,7 @@ test.describe('Catalogs and clients', () => {
   test('an administrator creates, renames and deletes a department', async ({ page }) => {
     const code = `E2E-${suffix}`;
     await login(page, USERS.admin);
-    await page.getByRole('link', { name: 'Departments' }).click();
+    await menuLink(page, 'Departments').click();
     await expect(page.getByRole('heading', { name: 'Departments' })).toBeVisible();
 
     await page.getByTestId('add').click();
@@ -71,7 +71,7 @@ test.describe('Catalogs and clients', () => {
 
   test('clients are filtered while typing and validated with the CIF rules', async ({ page }) => {
     await login(page, USERS.admin);
-    await page.getByRole('link', { name: 'Clients' }).click();
+    await menuLink(page, 'Clients').click();
 
     await page.getByLabel('Search by name, tax id or sector').fill('clinicas');
     await expect(page.getByRole('row')).toHaveCount(2); // header + 1 client

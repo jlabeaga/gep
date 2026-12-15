@@ -85,6 +85,12 @@ export const routes: Routes = [
         ],
       },
       {
+        path: 'reports',
+        canMatch: [roleGuard(SecurityRole.MANAGER)],
+        loadComponent: () => import('./features/reports/reports-page').then((m) => m.ReportsPage),
+        title: $localize`:@@route.reports:Reports`,
+      },
+      {
         path: 'timesheets',
         children: [
           { path: '', pathMatch: 'full', redirectTo: 'mine' },

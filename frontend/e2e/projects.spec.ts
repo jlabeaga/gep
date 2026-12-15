@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { USERS, login } from './support/session';
+import { USERS, login, menuLink } from './support/session';
 
 test.describe('Projects', () => {
   test('a manager filters projects by text and by "open today"', async ({ page }) => {
     await login(page, USERS.manager);
-    await page.getByRole('link', { name: 'Projects' }).click();
+    await menuLink(page, 'Projects').click();
 
     await page.getByLabel('Search by code or name').fill('billing');
     // TELCO-BSS ended in 2025: hidden while "Only open today" is on

@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { USERS, login } from './support/session';
+import { USERS, login, menuLink } from './support/session';
 
 test.describe('Employees', () => {
   test('a manager searches employees while typing', async ({ page }) => {
     await login(page, USERS.manager);
-    await page.getByRole('link', { name: 'Employees' }).click();
+    await menuLink(page, 'Employees').click();
     await expect(page.getByRole('row')).toHaveCount(21); // header + first page of 20
 
     await page.getByLabel('Search by name, email or national id').fill('marta lopez');
@@ -50,13 +50,13 @@ test.describe('Employees', () => {
     await expect(page.getByText('Another employee has this email')).toBeVisible();
 
     // Leaving with unsaved changes asks first; cancelling keeps the user on the form
-    await page.getByRole('link', { name: 'Home' }).click();
+    await menuLink(page, 'Home').click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toContainText('You have unsaved changes');
     await dialog.getByRole('button', { name: 'Cancel' }).click();
     await expect(page).toHaveURL(/\/employees\/new$/);
 
-    await page.getByRole('link', { name: 'Home' }).click();
+    await menuLink(page, 'Home').click();
     await dialog.getByRole('button', { name: 'Discard' }).click();
     await expect(page).toHaveURL(/:\d+\/$/);
   });

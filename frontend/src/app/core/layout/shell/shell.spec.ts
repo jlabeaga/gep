@@ -1,6 +1,8 @@
+import { signal } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { DashboardStore } from '../../dashboard/dashboard.store';
 import { storeSession } from '../../../../testing/auth-testing';
 import { ThemeService } from '../../theme/theme.service';
 import { Shell } from './shell';
@@ -11,7 +13,15 @@ describe('Shell', () => {
     storeSession();
     await TestBed.configureTestingModule({
       imports: [Shell],
-      providers: [provideRouter([]), provideHttpClient()],
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        // The real store would call the API: the menu only needs its counters
+        {
+          provide: DashboardStore,
+          useValue: { weeksToSubmit: signal(2), pendingApproval: signal(0) },
+        },
+      ],
     }).compileComponents();
   });
 
