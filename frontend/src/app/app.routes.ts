@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { authGuard, guestGuard, roleGuard } from './core/auth/guards';
 import { isCatalogKind } from './features/catalogs/catalog-kind';
+import { unsavedChangesGuard } from './core/guards/unsaved-changes.guard';
 import { Shell } from './core/layout/shell/shell';
 import { SecurityRole } from './core/api';
 
@@ -47,6 +48,41 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/catalogs/catalog-page/catalog-page').then((m) => m.CatalogPage),
         title: $localize`:@@route.catalogs:Catalogs`,
+      },
+      {
+        path: 'employees',
+        canMatch: [roleGuard(SecurityRole.MANAGER)],
+        children: [
+          {
+            path: '',
+            loadComponent: () =>
+              import('./features/employees/employee-list/employee-list').then(
+                (m) => m.EmployeeList,
+              ),
+            title: $localize`:@@route.employees:Employees`,
+          },
+          {
+            // 'new' is declared before ':id': routes match in order
+            path: 'new',
+            canMatch: [roleGuard(SecurityRole.ADMIN)],
+            canDeactivate: [unsavedChangesGuard],
+            loadComponent: () =>
+              import('./features/employees/employee-form/employee-form').then(
+                (m) => m.EmployeeForm,
+              ),
+            title: $localize`:@@route.newEmployee:New employee`,
+          },
+          {
+            path: ':id',
+            canMatch: [roleGuard(SecurityRole.ADMIN)],
+            canDeactivate: [unsavedChangesGuard],
+            loadComponent: () =>
+              import('./features/employees/employee-form/employee-form').then(
+                (m) => m.EmployeeForm,
+              ),
+            title: $localize`:@@route.editEmployee:Edit employee`,
+          },
+        ],
       },
       {
         path: 'clients',

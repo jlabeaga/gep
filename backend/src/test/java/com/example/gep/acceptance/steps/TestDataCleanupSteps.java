@@ -5,18 +5,25 @@ import org.springframework.jdbc.core.JdbcTemplate;
 
 /**
  * Scenarios share one database, so the data they create must not leak into the next ones.
- * By convention test data uses codes starting with TEST and client names starting with "Test ".
+ * Features tagged {@code @testData} follow a naming convention for what they create, and this hook
+ * deletes it after each scenario (children first, because of the foreign keys):
+ * <ul>
+ *   <li>employees with an email starting with {@code test.}</li>
+ *   <li>clients whose name starts with {@code Test }</li>
+ *   <li>catalog entries whose code starts with {@code TEST}</li>
+ * </ul>
  */
-public class CatalogSteps {
+public class TestDataCleanupSteps {
 
     private final JdbcTemplate jdbc;
 
-    public CatalogSteps(JdbcTemplate jdbc) {
+    public TestDataCleanupSteps(JdbcTemplate jdbc) {
         this.jdbc = jdbc;
     }
 
-    @After("@catalogData")
+    @After("@testData")
     public void deleteTestData() {
+        jdbc.update("delete from employee where email like 'test.%'");
         jdbc.update("delete from client where name like 'Test %'");
         for (String table : new String[] {"department", "sector", "activity"}) {
             jdbc.update("delete from " + table + " where code like 'TEST%'");
