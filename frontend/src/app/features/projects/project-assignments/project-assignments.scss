@@ -1,0 +1,31 @@
+.project-summary {
+  margin-top: -8px;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.assign-card {
+  margin-bottom: 16px;
+}
+
+.assign-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: baseline;
+
+  &__employee {
+    flex: 1 1 280px;
+  }
+}
+
+table {
+  width: 100%;
+}
+
+.actions {
+  text-align: end;
+}
+
+.no-data {
+  padding: 16px;
+}

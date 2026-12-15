@@ -1,3 +1,5 @@
+export * from './assignment-request';
+export * from './assignment-response';
 export * from './catalog-item-request';
 export * from './catalog-item-response';
 export * from './change-password-request';
@@ -10,6 +12,11 @@ export * from './job-role';
 export * from './login-request';
 export * from './login-response';
 export * from './page-response-employee-response';
+export * from './page-response-project-response';
+export * from './project-rate-request';
+export * from './project-rate-response';
+export * from './project-request';
+export * from './project-response';
 export * from './security-role';
 export * from './sort-direction';
 export * from './user-response';

@@ -27,6 +27,10 @@ const MESSAGES: Record<string, string> = {
   CLIENT_TAX_ID_DUPLICATED: $localize`:@@error.CLIENT_TAX_ID_DUPLICATED:Another client has this tax id.`,
   EMPLOYEE_EMAIL_DUPLICATED: $localize`:@@error.EMPLOYEE_EMAIL_DUPLICATED:Another employee has this email.`,
   EMPLOYEE_NATIONAL_ID_DUPLICATED: $localize`:@@error.EMPLOYEE_NATIONAL_ID_DUPLICATED:Another employee has this national id.`,
+  PROJECT_CODE_DUPLICATED: $localize`:@@error.PROJECT_CODE_DUPLICATED:Another project has this code.`,
+  EMPLOYEE_INACTIVE: $localize`:@@error.EMPLOYEE_INACTIVE:Inactive employees cannot be assigned to projects.`,
+  ASSIGNMENT_OUTSIDE_PROJECT_PERIOD: $localize`:@@error.ASSIGNMENT_OUTSIDE_PROJECT_PERIOD:The assignment must be inside the project period.`,
+  ASSIGNMENT_OVERLAPS: $localize`:@@error.ASSIGNMENT_OVERLAPS:The employee is already assigned to the project in that period.`,
   PASSWORD_TOO_WEAK: $localize`:@@error.PASSWORD_TOO_WEAK:The password needs at least 8 characters, with letters and digits.`,
 };
 

@@ -21,6 +21,12 @@ export const NAV_ITEMS: NavItem[] = [
     role: SecurityRole.MANAGER,
   },
   {
+    path: '/projects',
+    icon: 'work',
+    label: $localize`:@@nav.projects:Projects`,
+    role: SecurityRole.MANAGER,
+  },
+  {
     path: '/clients',
     icon: 'business',
     label: $localize`:@@nav.clients:Clients`,

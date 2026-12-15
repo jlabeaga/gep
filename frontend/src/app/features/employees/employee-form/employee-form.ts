@@ -36,6 +36,7 @@ import {
   nationalIdValidator,
   normalizeNationalId,
 } from '../../../shared/validators/national-id.validators';
+import { parseIsoDate, toIsoDate } from '../../../shared/dates';
 import { emailAvailableValidator } from '../email-available.validator';
 import { JOB_ROLE_LABELS, JOB_ROLES } from '../job-roles';
 
@@ -221,19 +222,4 @@ export class EmployeeForm implements HasUnsavedChanges {
       version: this.version,
     };
   }
-}
-
-/**
- * The API exchanges dates as 'yyyy-MM-dd'. Use the local date parts: `toISOString()` converts to
- * UTC and could return the previous day.
- */
-export function toIsoDate(date: Date): string {
-  const pad = (value: number) => String(value).padStart(2, '0');
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
-}
-
-/** 'yyyy-MM-dd' → local midnight. `new Date('2024-01-15')` would be UTC midnight instead. */
-export function parseIsoDate(value: string): Date {
-  const [year, month, day] = value.split('-').map(Number);
-  return new Date(year, month - 1, day);
 }
