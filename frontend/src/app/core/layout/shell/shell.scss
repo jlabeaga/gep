@@ -30,3 +30,18 @@
     padding: 12px;
   }
 }
+
+.shell__user {
+  margin-left: 8px;
+}
+
+.shell__user-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+// Reserves the height of the progress bar so the content doesn't jump when it appears
+.shell__progress {
+  height: 4px;
+}

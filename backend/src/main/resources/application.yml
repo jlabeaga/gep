@@ -20,6 +20,14 @@ spring:
       file: ../compose.yaml
       lifecycle-management: start-only
 
+gep:
+  security:
+    jwt:
+      # Local default only. Any shared environment must set GEP_JWT_SECRET (at least 32 characters).
+      secret: ${GEP_JWT_SECRET:local-development-secret-change-me-0123456789}
+      ttl: 8h
+      issuer: gep
+
 management:
   endpoints:
     web:
@@ -27,7 +35,13 @@ management:
         include: health,info
 
 springdoc:
+  # Responses are JSON. Without this the contract says "*/*" and generated clients read them as Blob.
+  default-produces-media-type: application/json
   api-docs:
     path: /v3/api-docs
   swagger-ui:
     path: /swagger-ui.html
+  model-converters:
+    # JSpecify @Nullable on DTO fields -> nullable types in the contract (and in TypeScript)
+    java-nullable-property-customizer:
+      enabled: true

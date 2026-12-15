@@ -1,5 +1,6 @@
 package com.example.gep.infrastructure.rest.error;
 
+import com.example.gep.application.auth.AuthenticationFailedException;
 import com.example.gep.domain.shared.BusinessRuleException;
 import com.example.gep.domain.shared.DomainException;
 import com.example.gep.domain.shared.DuplicateResourceException;
@@ -36,6 +37,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     /** One invalid field of a request body. */
     public record FieldViolation(String field, String code, String message) {
+    }
+
+    @ExceptionHandler(AuthenticationFailedException.class)
+    ProblemDetail handleAuthenticationFailed(AuthenticationFailedException ex) {
+        return problem(HttpStatus.UNAUTHORIZED, ex);
     }
 
     @ExceptionHandler(ResourceNotFoundException.class)
